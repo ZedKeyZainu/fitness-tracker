@@ -2,476 +2,337 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CLINICAL FITNESS TRACKER</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>IRON.LOG</title>
+
+  <!-- =====================================================================
+       SITE ICON / HOME SCREEN ICON CONFIGURATION
+       To use a static file in your GitHub Pages repo, place "icon-512.png"
+       next to index.html and replace the href values below with "./icon-512.png".
+       Otherwise, the built-in script auto-generates a monochrome icon on load.
+       ===================================================================== -->
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="IRON.LOG">
+  <link id="favicon-link" rel="icon" type="image/png" href="">
+  <link id="apple-icon-link" rel="apple-touch-icon" sizes="180x180" href="">
+  <link id="manifest-link" rel="manifest" href="">
+
   <style>
-    /* =========================================================================
-       1. STRICT MONOCHROME BRUTALIST DESIGN TOKENS & RESET
-       Zero external fonts, zero border-radius, strict #000000 / #FFFFFF / #111111
-       ========================================================================= */
     :root {
-      --bg-primary: #000000;
-      --bg-secondary: #111111;
-      --fg-primary: #FFFFFF;
-      --border-color: #FFFFFF;
+      --bg: #000000;
+      --surface: #111111;
+      --fg: #FFFFFF;
+      --muted: #A0A0A0;
+      --border: 1px solid #FFFFFF;
+      --border-dim: 1px solid #444444;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
       border-radius: 0 !important;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html, body {
-      width: 100%;
-      min-height: 100%;
-      background-color: var(--bg-primary);
-      color: var(--fg-primary);
+      background-color: var(--bg);
+      color: var(--fg);
       font-family: var(--font-mono);
       font-size: 14px;
-      line-height: 1.5;
+      line-height: 1.45;
+      min-height: 100vh;
       overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
     }
 
-    /* =========================================================================
-       2. LAYOUT UTILITIES & TYPOGRAPHY
-       ========================================================================= */
-    .hidden {
-      display: none !important;
-    }
-
-    .app-container {
-      width: 100%;
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 12px;
-    }
-
-    h1, h2, h3, h4 {
+    button, input, textarea, select {
       font-family: var(--font-mono);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .section-title {
-      font-size: 16px;
-      padding-bottom: 8px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid var(--border-color);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .panel {
-      background-color: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-
-    .panel-black {
-      background-color: var(--bg-primary);
-      border: 1px solid var(--border-color);
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-
-    .label-clinical {
-      display: block;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 6px;
-      font-weight: 700;
-    }
-
-    .text-sans {
-      font-family: var(--font-sans);
-    }
-
-    .mono-num {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* =========================================================================
-       3. FORM CONTROLS & BUTTONS (MOBILE-FIRST TOUCH TARGETS)
-       ========================================================================= */
-    input[type="text"],
-    input[type="password"],
-    input[type="number"],
-    input[type="date"],
-    input[type="url"],
-    textarea {
-      width: 100%;
-      min-height: 44px;
-      padding: 10px 12px;
-      background-color: var(--bg-primary);
-      color: var(--fg-primary);
-      border: 1px solid var(--border-color);
-      font-family: var(--font-mono);
-      font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
+      font-size: 13px;
+      color: var(--fg);
+      background: var(--bg);
+      border: var(--border);
       outline: none;
     }
 
-    input:focus, textarea:focus {
-      outline: 2px solid var(--fg-primary);
-      outline-offset: -2px;
-    }
-
-    /* Ensure date picker icon remains visible on dark background */
-    input[type="date"]::-webkit-calendar-picker-indicator {
-      filter: invert(1);
+    button {
       cursor: pointer;
-    }
-
-    textarea {
-      min-height: 110px;
-      resize: vertical;
-      font-size: 13px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
       padding: 10px 14px;
-      background-color: var(--bg-primary);
-      color: var(--fg-primary);
-      border: 1px solid var(--border-color);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
+      min-height: 44px;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      cursor: pointer;
-      text-align: center;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
+      font-weight: 700;
+      letter-spacing: 0.05em;
       transition: background-color 0.08s linear, color 0.08s linear;
     }
 
-    .btn:hover:not(:disabled),
-    .btn:active:not(:disabled) {
-      background-color: var(--fg-primary);
-      color: var(--bg-primary);
+    button:active, button.btn-primary {
+      background: var(--fg);
+      color: var(--bg);
     }
 
-    .btn-primary {
-      background-color: var(--fg-primary);
-      color: var(--bg-primary);
+    button.btn-primary:active {
+      background: var(--bg);
+      color: var(--fg);
     }
 
-    .btn-primary:hover:not(:disabled),
-    .btn-primary:active:not(:disabled) {
-      background-color: var(--bg-primary);
-      color: var(--fg-primary);
-    }
-
-    .btn-compact {
-      min-height: 36px;
-      padding: 6px 10px;
-      font-size: 11px;
-    }
-
-    .btn:disabled {
+    button:disabled {
       opacity: 0.35;
       cursor: not-allowed;
     }
 
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .btn-block {
+    input, textarea {
       width: 100%;
+      padding: 10px 12px;
+      min-height: 44px;
+      background: var(--bg);
     }
 
-    .form-group {
+    input:focus, textarea:focus {
+      background: var(--surface);
+      outline: 2px solid var(--fg);
+      outline-offset: -2px;
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* LAYOUT CONTAINERS */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: var(--border);
+      padding: 14px;
       margin-bottom: 14px;
     }
 
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    @media (min-width: 600px) {
-      .form-grid-2 {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    /* =========================================================================
-       4. MESSAGES & ALERTS
-       ========================================================================= */
-    .status-box {
-      padding: 10px 12px;
-      border: 1px solid var(--border-color);
-      background-color: var(--bg-primary);
-      color: var(--fg-primary);
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      margin-top: 12px;
-      margin-bottom: 12px;
-    }
-
-    .status-box-inverted {
-      background-color: var(--fg-primary);
-      color: var(--bg-primary);
-      border: 1px solid var(--fg-primary);
-    }
-
-    /* Over-Maximum Safe Duration Blinking Inverted Alert */
-    @keyframes brutalistPulse {
-      0%, 100% {
-        background-color: #FFFFFF;
-        color: #000000;
-        outline: 2px solid #FFFFFF;
-      }
-      50% {
-        background-color: #000000;
-        color: #FFFFFF;
-        outline: 2px solid #FFFFFF;
-      }
-    }
-
-    .alert-over-max {
-      padding: 12px;
-      margin-top: 12px;
-      margin-bottom: 12px;
-      background-color: var(--fg-primary);
-      color: var(--bg-primary);
-      border: 2px solid var(--fg-primary);
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      text-align: center;
-      animation: brutalistPulse 0.9s steps(2, start) infinite;
-    }
-
-    .warning-under-min {
-      padding: 12px;
-      margin-top: 12px;
-      border: 2px solid var(--fg-primary);
-      background-color: var(--bg-primary);
-    }
-
-    .warning-under-min-text {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-      background-color: var(--fg-primary);
-      color: var(--bg-primary);
-      padding: 6px 8px;
-    }
-
-    /* =========================================================================
-       5. PERSISTENT HEADER BAR & NAVIGATION
-       ========================================================================= */
-    .site-header {
-      border-bottom: 1px solid var(--border-color);
-      background-color: var(--bg-primary);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .header-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 10px 12px 0 12px;
-    }
-
-    .telemetry-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      border: 1px solid var(--border-color);
-      background-color: var(--bg-secondary);
-      margin-bottom: 10px;
-    }
-
-    @media (min-width: 640px) {
-      .telemetry-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .telemetry-cell {
-      padding: 8px 10px;
-      border-right: 1px solid var(--border-color);
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .telemetry-cell:nth-child(2n) {
-      border-right: none;
-    }
-
-    .telemetry-cell:last-child {
-      grid-column: 1 / -1;
-      border-right: none;
-      border-bottom: none;
-    }
-
-    @media (min-width: 640px) {
-      .telemetry-cell {
-        border-bottom: none;
-      }
-      .telemetry-cell:nth-child(2n) {
-        border-right: 1px solid var(--border-color);
-      }
-      .telemetry-cell:last-child {
-        grid-column: auto;
-        border-right: none;
-      }
-    }
-
-    .telemetry-label {
-      display: block;
-      font-size: 10px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      opacity: 0.85;
-    }
-
-    .telemetry-value {
-      display: block;
+    .panel-title {
       font-size: 13px;
       font-weight: 700;
       text-transform: uppercase;
-      word-break: break-word;
+      letter-spacing: 0.1em;
+      border-bottom: var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
 
-    .main-nav {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border: 1px solid var(--border-color);
-      border-bottom: none;
+    /* AUTH SCREEN */
+    #auth-view {
+      max-width: 440px;
+      margin: 40px auto;
+      padding: 12px;
     }
 
-    .nav-btn {
-      min-height: 44px;
-      padding: 8px 4px;
-      background-color: var(--bg-primary);
-      color: var(--fg-primary);
-      border: none;
-      border-right: 1px solid var(--border-color);
-      font-family: var(--font-mono);
+    .auth-header {
+      border: var(--border);
+      padding: 16px;
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
+
+    .auth-header h1 {
+      font-size: 20px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .auth-header p {
       font-size: 11px;
-      font-weight: 700;
+      color: var(--muted);
+      margin-top: 4px;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-    }
-
-    .nav-btn:last-child {
-      border-right: none;
-    }
-
-    .nav-btn:hover,
-    .nav-btn.active {
-      background-color: var(--fg-primary);
-      color: var(--bg-primary);
-    }
-
-    @media (min-width: 480px) {
-      .nav-btn {
-        font-size: 12px;
-        padding: 10px 8px;
-      }
-    }
-
-    /* =========================================================================
-       6. AUTH & BIOMETRICS GATE
-       ========================================================================= */
-    .auth-shell {
-      max-width: 460px;
-      margin: 24px auto;
     }
 
     .tab-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      margin-bottom: 16px;
-      border: 1px solid var(--border-color);
-    }
-
-    .tab-btn {
-      min-height: 44px;
-      background-color: var(--bg-primary);
-      color: var(--fg-primary);
-      border: none;
-      border-right: 1px solid var(--border-color);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .tab-btn:last-child {
-      border-right: none;
-    }
-
-    .tab-btn.active,
-    .tab-btn:hover {
-      background-color: var(--fg-primary);
-      color: var(--bg-primary);
-    }
-
-    /* =========================================================================
-       7. WORKOUT VIEW & EXERCISE CARDS
-       ========================================================================= */
-    .routine-controls {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    @media (min-width: 640px) {
-      .routine-controls {
-        grid-template-columns: 2fr 1fr;
-        align-items: end;
-      }
-    }
-
-    .exercise-card {
-      background-color: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      padding: 14px;
       margin-bottom: 14px;
     }
 
-    .exercise-card.is-active {
-      outline: 2px solid var(--fg-primary);
-      outline-offset: -2px;
-      background-color: var(--bg-primary);
+    .tab-row button.active {
+      background: var(--fg);
+      color: var(--bg);
     }
 
-    .exercise-header {
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .alert-box {
+      border: var(--border);
+      padding: 10px 12px;
+      font-size: 12px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      background: var(--bg);
+    }
+
+    .alert-box.inverted {
+      background: var(--fg);
+      color: var(--bg);
+      font-weight: 700;
+    }
+
+    /* HEADER BAR */
+    header.app-header {
+      border-bottom: var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-top {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: var(--border-dim);
+    }
+
+    .brand {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    .header-stats {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: var(--border-dim);
+    }
+
+    .stat-cell {
+      padding: 8px 10px;
+      border-right: var(--border-dim);
+    }
+
+    .stat-cell:last-child {
+      border-right: none;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .stat-value {
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* NAVIGATION */
+    nav.app-nav {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    nav.app-nav button {
+      border: none;
+      border-right: var(--border-dim);
+      padding: 12px 6px;
+      font-size: 11px;
+      min-height: 44px;
+    }
+
+    nav.app-nav button:last-child {
+      border-right: none;
+    }
+
+    nav.app-nav button.active {
+      background: var(--fg);
+      color: var(--bg);
+    }
+
+    /* WORKOUT VIEW */
+    .routine-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-bottom: 12px;
+    }
+
+    .routine-switcher button.active {
+      background: var(--fg);
+      color: var(--bg);
+    }
+
+    .session-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: var(--border);
+      background: var(--surface);
+      margin-bottom: 12px;
+    }
+
+    .session-bar .stat-cell {
+      border-right: var(--border-dim);
+      padding: 8px;
+    }
+
+    .session-bar .stat-cell:last-child {
+      border-right: none;
+    }
+
+    .session-actions {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    /* EXERCISE CARD */
+    .exercise-card {
+      border: var(--border);
+      background: var(--surface);
+      margin-bottom: 14px;
+      padding: 14px;
+    }
+
+    .exercise-card.is-running {
+      outline: 2px solid var(--fg);
+    }
+
+    .exercise-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 10px;
-      border-bottom: 1px solid var(--border-color);
+      gap: 8px;
+      border-bottom: var(--border-dim);
       padding-bottom: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .exercise-name {
@@ -482,2522 +343,484 @@
 
     .exercise-target {
       font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
       text-transform: uppercase;
-      margin-top: 4px;
-      opacity: 0.9;
     }
 
     .status-badge {
+      border: var(--border);
       padding: 4px 8px;
-      border: 1px solid var(--border-color);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       text-transform: uppercase;
       white-space: nowrap;
-      background-color: var(--bg-primary);
-      color: var(--fg-primary);
     }
 
     .status-badge.inverted {
-      background-color: var(--fg-primary);
-      color: var(--bg-primary);
-    }
-
-    .exercise-body-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    @media (min-width: 680px) {
-      .exercise-body-grid {
-        grid-template-columns: 220px 1fr;
-      }
-    }
-
-    /* Visual Reference Image Placeholder Box */
-    .visual-box {
-      border: 1px solid var(--border-color);
-      background-color: var(--bg-primary);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .visual-frame {
-      width: 100%;
-      min-height: 140px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px;
-      text-align: center;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .visual-frame img {
-      display: block;
-      width: 100%;
-      max-height: 180px;
-      object-fit: cover;
-      filter: grayscale(100%) contrast(1.1);
-    }
-
-    .visual-placeholder-text {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .visual-controls {
-      padding: 6px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .inline-url-editor {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-top: 4px;
+      background: var(--fg);
+      color: var(--bg);
     }
 
     .exercise-instructions {
       font-family: var(--font-sans);
-      font-size: 14px;
-      line-height: 1.55;
-      color: var(--fg-primary);
-      padding: 10px 12px;
-      border: 1px solid var(--border-color);
-      background-color: var(--bg-primary);
-    }
-
-    .timer-strip {
-      display: grid;
-      grid-template-columns: 1fr;
-      border: 1px solid var(--border-color);
-      background-color: var(--bg-primary);
+      font-size: 13px;
+      line-height: 1.5;
+      color: #E5E5E5;
       margin-bottom: 12px;
+      padding: 10px;
+      border-left: 2px solid var(--fg);
+      background: var(--bg);
     }
 
-    @media (min-width: 520px) {
-      .timer-strip {
-        grid-template-columns: 1.4fr 1fr 1fr;
-      }
+    /* EXERCISE MEDIA */
+    .media-box {
+      margin-bottom: 12px;
+      border: var(--border-dim);
+      background: var(--bg);
+      padding: 10px;
+    }
+
+    .media-preview-wrap {
+      margin-bottom: 10px;
+      border: var(--border-dim);
+      background: #050505;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .media-preview-wrap img {
+      display: block;
+      max-width: 100%;
+      max-height: 240px;
+      margin: 0 auto;
+      object-fit: contain;
+    }
+
+    .media-controls-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .media-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .file-upload-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 14px;
+      border: var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .file-upload-label:active {
+      background: var(--fg);
+      color: var(--bg);
+    }
+
+    .file-upload-label input[type="file"] {
+      display: none;
+    }
+
+    .media-status {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+
+    /* TIMER METRICS */
+    .timer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      border: var(--border);
+      background: var(--bg);
+      margin-bottom: 10px;
     }
 
     .timer-cell {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border-color);
+      padding: 8px;
+      border-right: var(--border-dim);
+      text-align: center;
     }
 
     .timer-cell:last-child {
-      border-bottom: none;
-    }
-
-    @media (min-width: 520px) {
-      .timer-cell {
-        border-bottom: none;
-        border-right: 1px solid var(--border-color);
-      }
-      .timer-cell:last-child {
-        border-right: none;
-      }
-    }
-
-    .timer-readout {
-      font-size: 22px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.04em;
-    }
-
-    .exercise-actions {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    @media (max-width: 440px) {
-      .exercise-actions {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* =========================================================================
-       8. SUMMARY & LOG TABLES
-       ========================================================================= */
-    .metrics-row {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      border: 1px solid var(--border-color);
-      margin-bottom: 14px;
-    }
-
-    @media (min-width: 600px) {
-      .metrics-row {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .metric-box {
-      padding: 10px;
-      border-right: 1px solid var(--border-color);
-      border-bottom: 1px solid var(--border-color);
-      background-color: var(--bg-primary);
-    }
-
-    .metric-box:nth-child(2n) {
       border-right: none;
     }
 
-    @media (min-width: 600px) {
-      .metric-box {
-        border-bottom: none;
-      }
-      .metric-box:nth-child(2n) {
-        border-right: 1px solid var(--border-color);
-      }
-      .metric-box:last-child {
-        border-right: none;
-      }
+    .timer-display {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
     }
 
-    .data-table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      border: 1px solid var(--border-color);
+    .max-alert {
+      background: var(--fg);
+      color: var(--bg);
+      padding: 10px;
+      font-weight: 700;
+      font-size: 12px;
+      text-align: center;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+      animation: brutalBlink 0.9s steps(2, start) infinite;
     }
 
+    @keyframes brutalBlink {
+      0%, 100% { background: #FFFFFF; color: #000000; }
+      50% { background: #000000; color: #FFFFFF; outline: 1px solid #FFFFFF; }
+    }
+
+    .timer-controls {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 0.8fr;
+      gap: 8px;
+    }
+
+    /* STOP / REPS CONFIRMATION PANEL */
+    .stop-confirm-box {
+      margin-top: 12px;
+      border: var(--border);
+      background: var(--bg);
+      padding: 12px;
+    }
+
+    .reps-input-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto auto auto;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .reps-input-row button {
+      padding: 8px 10px;
+      min-width: 44px;
+    }
+
+    .calc-preview {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: var(--border-dim);
+      margin-bottom: 10px;
+      background: var(--surface);
+    }
+
+    .calc-preview .stat-cell {
+      padding: 6px 8px;
+    }
+
+    .confirm-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .confirm-actions button {
+      flex: 1 1 120px;
+    }
+
+    .recorded-strip {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border: var(--border-dim);
+      background: var(--bg);
+      font-size: 11px;
+      text-transform: uppercase;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    /* CALENDAR VIEW */
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .cal-month-title {
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      text-align: center;
+      flex: 1;
+    }
+
+    .cal-weekdays, .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .cal-weekdays div {
+      text-align: center;
+      font-size: 10px;
+      color: var(--muted);
+      padding: 6px 0;
+      border-bottom: var(--border-dim);
+      margin-bottom: 4px;
+    }
+
+    .cal-day {
+      aspect-ratio: 1 / 1;
+      min-height: 42px;
+      border: var(--border-dim);
+      background: var(--bg);
+      color: var(--fg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px;
+      position: relative;
+    }
+
+    .cal-day.empty {
+      border: none;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .cal-day.has-log {
+      background: var(--fg);
+      color: var(--bg);
+      border-color: var(--fg);
+    }
+
+    .cal-day.is-selected {
+      outline: 2px solid var(--fg);
+      outline-offset: 1px;
+    }
+
+    .cal-day.has-log.is-selected {
+      outline: 2px solid var(--fg);
+      outline-offset: 2px;
+    }
+
+    .cal-dot {
+      width: 4px;
+      height: 4px;
+      background: currentColor;
+      margin-top: 3px;
+    }
+
+    /* TABLES */
     table.clinical-table {
       width: 100%;
       border-collapse: collapse;
       font-size: 12px;
-      background-color: var(--bg-primary);
+      margin-top: 8px;
     }
 
     table.clinical-table th,
     table.clinical-table td {
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--border-color);
-      border-right: 1px solid var(--border-color);
+      border: var(--border-dim);
+      padding: 8px 6px;
       text-align: left;
-      vertical-align: top;
-    }
-
-    table.clinical-table th:last-child,
-    table.clinical-table td:last-child {
-      border-right: none;
-    }
-
-    table.clinical-table tr:last-child td {
-      border-bottom: none;
     }
 
     table.clinical-table th {
-      background-color: var(--fg-primary);
-      color: var(--bg-primary);
+      background: var(--bg);
+      font-size: 10px;
       text-transform: uppercase;
-      font-size: 11px;
-      letter-spacing: 0.05em;
+      color: var(--muted);
     }
 
-    /* =========================================================================
-       9. MOBILE-STYLE CALENDAR (DEC 1, 2026 - DEC 31, 2027)
-       ========================================================================= */
-    .calendar-header {
-      display: grid;
-      grid-template-columns: 84px 1fr 84px;
-      align-items: center;
-      border: 1px solid var(--border-color);
-      background-color: var(--bg-primary);
-      margin-bottom: 12px;
+    .table-scroll {
+      overflow-x: auto;
     }
 
-    .calendar-month-label {
-      text-align: center;
-      font-size: 14px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 10px 6px;
-    }
-
-    .calendar-nav-btn {
-      min-height: 44px;
-      border: none;
-      background-color: var(--bg-primary);
-      color: var(--fg-primary);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .calendar-nav-btn:first-child {
-      border-right: 1px solid var(--border-color);
-    }
-
-    .calendar-nav-btn:last-child {
-      border-left: 1px solid var(--border-color);
-    }
-
-    .calendar-nav-btn:hover:not(:disabled) {
-      background-color: var(--fg-primary);
-      color: var(--bg-primary);
-    }
-
-    .calendar-nav-btn:disabled {
-      opacity: 0.3;
-      cursor: not-allowed;
-    }
-
-    .calendar-weekdays,
-    .calendar-days {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      border-left: 1px solid var(--border-color);
-      border-top: 1px solid var(--border-color);
-    }
-
-    .calendar-weekday {
-      text-align: center;
-      padding: 8px 2px;
-      font-size: 11px;
-      font-weight: 700;
-      background-color: var(--bg-secondary);
-      border-right: 1px solid var(--border-color);
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .calendar-day {
-      min-height: 52px;
-      padding: 6px 4px;
-      background-color: var(--bg-primary);
-      color: var(--fg-primary);
-      border: none;
-      border-right: 1px solid var(--border-color);
-      border-bottom: 1px solid var(--border-color);
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 700;
+    /* BIOMETRICS MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 200;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      position: relative;
+      justify-content: center;
+      padding: 14px;
     }
 
-    .calendar-day.empty {
-      background-color: var(--bg-secondary);
-      cursor: default;
-    }
-
-    .calendar-day:hover:not(.empty) {
-      background-color: var(--fg-primary);
-      color: var(--bg-primary);
-    }
-
-    .calendar-day.has-log {
-      background-color: var(--fg-primary);
-      color: var(--bg-primary);
-    }
-
-    .calendar-day-marker {
-      width: 6px;
-      height: 6px;
-      background-color: var(--bg-primary);
-      display: block;
-    }
-
-    .calendar-day.selected {
-      outline: 3px solid var(--fg-primary);
-      outline-offset: -4px;
-    }
-
-    .calendar-day.has-log.selected {
-      outline: 3px solid var(--bg-primary);
-      outline-offset: -4px;
-    }
-
-    .calendar-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 10px;
-      margin-bottom: 16px;
-      font-size: 11px;
-      text-transform: uppercase;
-    }
-
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .legend-swatch {
-      width: 14px;
-      height: 14px;
-      border: 1px solid var(--border-color);
-      display: inline-block;
-    }
-
-    .legend-swatch.logged {
-      background-color: var(--fg-primary);
-    }
-
-    .legend-swatch.selected {
-      background-color: var(--bg-primary);
-      outline: 2px solid var(--fg-primary);
-      outline-offset: -4px;
-    }
-
-    .day-log-session {
-      border: 1px solid var(--border-color);
-      background-color: var(--bg-primary);
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-
-    .day-log-session:last-child {
-      margin-bottom: 0;
-    }
-
-    /* =========================================================================
-       10. DATA / PROFILE MANAGEMENT
-       ========================================================================= */
-    .image-manager-row {
-      border: 1px solid var(--border-color);
-      background-color: var(--bg-primary);
-      padding: 10px;
-      margin-bottom: 10px;
-    }
-
-    .image-manager-controls {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    @media (min-width: 560px) {
-      .image-manager-controls {
-        grid-template-columns: 1fr auto auto;
-      }
-    }
-
-    .file-input-box {
-      padding: 10px;
-      border: 1px solid var(--border-color);
-      background-color: var(--bg-primary);
+    .modal-box {
       width: 100%;
-      color: var(--fg-primary);
-      font-family: var(--font-mono);
-      font-size: 12px;
+      max-width: 440px;
+      background: var(--surface);
+      border: 2px solid var(--fg);
+      padding: 18px;
     }
 
-    .confirm-inline-box {
-      border: 2px solid var(--fg-primary);
-      padding: 12px;
-      margin-top: 12px;
-      background-color: var(--bg-primary);
+    /* ICON PREVIEW */
+    .icon-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    #site-icon-preview {
+      width: 64px;
+      height: 64px;
+      border: var(--border);
+      background: var(--bg);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 560px) {
+      .timer-grid {
+        grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      }
+      .timer-display {
+        font-size: 18px;
+      }
+      .calc-preview {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .session-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .session-bar .stat-cell:nth-child(2) {
+        border-right: none;
+      }
+      .session-bar .stat-cell:nth-child(1),
+      .session-bar .stat-cell:nth-child(2) {
+        border-bottom: var(--border-dim);
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- =======================================================================
-       PERSISTENT TOP HEADER BAR (VISIBLE WHEN SIGNED IN & BIOMETRICS ACTIVE)
-       ======================================================================= -->
-  <header id="app-header" class="site-header hidden">
-    <div class="header-inner">
-      <div class="telemetry-grid" aria-label="User Biometric Telemetry">
-        <div class="telemetry-cell">
-          <span class="telemetry-label">USER ACCOUNT</span>
-          <span id="hdr-username" class="telemetry-value">---</span>
-        </div>
-        <div class="telemetry-cell">
-          <span class="telemetry-label">CURRENT BMI / CATEGORY</span>
-          <span id="hdr-bmi" class="telemetry-value mono-num">---</span>
-        </div>
-        <div class="telemetry-cell">
-          <span class="telemetry-label">ACTIVE DAYS (CUMULATIVE)</span>
-          <span id="hdr-active-days" class="telemetry-value mono-num">0</span>
-        </div>
-      </div>
-      <nav class="main-nav" aria-label="Primary Navigation">
-        <button type="button" class="nav-btn" data-nav="workout">WORKOUT</button>
-        <button type="button" class="nav-btn" data-nav="calendar">CALENDAR</button>
-        <button type="button" class="nav-btn" data-nav="data">DATA</button>
-        <button type="button" class="nav-btn" id="btn-header-signout">SIGN OUT</button>
-      </nav>
+  <!-- ========================= AUTH VIEW ========================= -->
+  <main id="auth-view" class="hidden">
+    <div class="auth-header">
+      <h1>IRON.LOG</h1>
+      <p>CLINICAL WORKOUT &amp; BIOMETRIC LEDGER // LOCAL STORAGE</p>
     </div>
-  </header>
 
-  <!-- =======================================================================
-       MAIN APPLICATION CONTAINER
-       ======================================================================= -->
-  <main id="app-main" class="app-container">
-
-    <!-- =====================================================================
-         VIEW 1: AUTHENTICATION (LOGIN / REGISTER)
-         ===================================================================== -->
-    <section id="view-auth" class="auth-shell" aria-label="Authentication">
-      <div class="panel">
-        <h1 class="section-title">
-          <span>FITNESS TRACKER // TERMINAL</span>
-          <span class="mono-num">LOCAL</span>
-        </h1>
-
-        <div class="tab-row" role="tablist">
-          <button type="button" id="tab-login" class="tab-btn active" role="tab" aria-selected="true">SIGN IN</button>
-          <button type="button" id="tab-register" class="tab-btn" role="tab" aria-selected="false">REGISTER</button>
-        </div>
-
-        <form id="auth-form" novalidate>
-          <div class="form-group">
-            <label for="auth-username" class="label-clinical">USERNAME</label>
-            <input type="text" id="auth-username" autocomplete="username" required>
-          </div>
-
-          <div class="form-group">
-            <label for="auth-password" class="label-clinical">PASSWORD</label>
-            <input type="password" id="auth-password" autocomplete="current-password" required>
-          </div>
-
-          <div class="form-group hidden" id="auth-confirm-wrap">
-            <label for="auth-password-confirm" class="label-clinical">CONFIRM PASSWORD</label>
-            <input type="password" id="auth-password-confirm" autocomplete="new-password">
-          </div>
-
-          <button type="submit" id="auth-submit-btn" class="btn btn-primary btn-block">SIGN IN</button>
-        </form>
-
-        <div id="auth-message" class="status-box hidden" role="alert"></div>
-
-        <div class="status-box" id="auth-accounts-info" style="margin-top: 16px; margin-bottom: 0;">
-          LOCAL ACCOUNTS STORED ON DEVICE: 0
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         VIEW 2: BIOMETRICS GATE (INITIAL ENTRY & 30-DAY MANDATORY RE-ENTRY)
-         ===================================================================== -->
-    <section id="view-biometrics" class="auth-shell hidden" aria-label="Biometrics Entry Gate">
-      <div class="panel">
-        <h2 class="section-title">
-          <span>BIOMETRIC DATA GATE</span>
-          <span id="bio-gate-user">---</span>
-        </h2>
-
-        <div id="bio-gate-reason" class="status-box status-box-inverted" style="margin-top: 0;">
-          INITIAL BIOMETRIC ENTRY REQUIRED BEFORE ACCESS.
-        </div>
-
-        <form id="bio-gate-form" novalidate>
-          <div class="form-group">
-            <label for="gate-height" class="label-clinical">HEIGHT (CM)</label>
-            <input type="number" id="gate-height" step="0.1" min="50" max="260" placeholder="175" required>
-          </div>
-
-          <div class="form-group">
-            <label for="gate-weight" class="label-clinical">WEIGHT (KG)</label>
-            <input type="number" id="gate-weight" step="0.1" min="20" max="350" placeholder="70.0" required>
-          </div>
-
-          <div class="btn-group">
-            <button type="submit" class="btn btn-primary" style="flex: 1;">SAVE BIOMETRICS</button>
-            <button type="button" id="btn-gate-signout" class="btn">SIGN OUT</button>
-          </div>
-        </form>
-
-        <div id="bio-gate-message" class="status-box hidden" role="alert"></div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         VIEW 3: WORKOUT ENGINE (ROUTINE A/B + TIMER + SESSION SUMMARY)
-         ===================================================================== -->
-    <section id="view-workout" class="hidden" aria-label="Workout Engine">
-      <div class="panel">
-        <h2 class="section-title">
-          <span>WORKOUT EXECUTION ENGINE</span>
-          <span id="workout-routine-code" class="mono-num">ROUTINE A</span>
-        </h2>
-
-        <div class="routine-controls">
-          <div>
-            <span class="label-clinical">SELECT ROUTINE PROTOCOL</span>
-            <div class="tab-row" style="margin-bottom: 0;">
-              <button type="button" id="btn-select-a" class="tab-btn active">ROUTINE A</button>
-              <button type="button" id="btn-select-b" class="tab-btn">ROUTINE B</button>
-            </div>
-          </div>
-
-          <div>
-            <label for="workout-date-input" class="label-clinical">SESSION DATE (YYYY-MM-DD)</label>
-            <input type="date" id="workout-date-input">
-          </div>
-        </div>
-
-        <div id="routine-description-bar" class="status-box" style="margin-bottom: 0;">
-          ROUTINE A: HIGH-INTENSITY FULL-BODY CIRCUIT
-        </div>
+    <div class="panel">
+      <div class="tab-row">
+        <button id="tab-login" type="button" class="active">SIGN IN</button>
+        <button id="tab-register" type="button">REGISTER</button>
       </div>
 
-      <!-- Inline Notice for Routine Switch or Timer Guards -->
-      <div id="workout-global-notice" class="status-box status-box-inverted hidden" role="alert"></div>
+      <div id="auth-message" class="alert-box hidden"></div>
 
-      <!-- Exercise Cards Container -->
-      <div id="exercise-list"></div>
-
-      <!-- Session Action Bar -->
-      <div id="session-control-panel" class="panel">
-        <div class="btn-group">
-          <button type="button" id="btn-finish-session" class="btn btn-primary" style="flex: 2;">FINISH / END SESSION</button>
-          <button type="button" id="btn-reset-session" class="btn" style="flex: 1;">CLEAR CURRENT SESSION</button>
-        </div>
-
-        <!-- Inline Confirmation for Unresolved Exercises -->
-        <div id="finish-confirm-box" class="confirm-inline-box hidden">
-          <div class="status-box status-box-inverted" style="margin-top: 0;">
-            PENDING EXERCISES REMAIN AND WILL BE LOGGED AS SKIPPED. CONFIRM END SESSION?
-          </div>
-          <div class="btn-group">
-            <button type="button" id="btn-confirm-finish" class="btn btn-primary">CONFIRM END SESSION</button>
-            <button type="button" id="btn-cancel-finish" class="btn">CANCEL</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Session Summary Panel (Shown after finishing a session) -->
-      <div id="session-summary-panel" class="panel hidden" aria-label="Session Summary">
-        <h3 class="section-title">
-          <span>SESSION SUMMARY LOGGED</span>
-          <span id="summary-date-label" class="mono-num">---</span>
-        </h3>
-
-        <div id="summary-routine-label" class="status-box" style="margin-top: 0;">---</div>
-
-        <div class="metrics-row">
-          <div class="metric-box">
-            <span class="telemetry-label">TOTAL ACTIVE TIME</span>
-            <span id="summary-total-time" class="telemetry-value mono-num">00:00 (0s)</span>
-          </div>
-          <div class="metric-box">
-            <span class="telemetry-label">COMPLETED / PARTIAL / SKIPPED</span>
-            <span id="summary-counts" class="telemetry-value mono-num">0 / 0 / 0</span>
-          </div>
-          <div class="metric-box">
-            <span class="telemetry-label">ESTIMATED CALORIES</span>
-            <span id="summary-total-cal" class="telemetry-value mono-num">0.00 KCAL</span>
-          </div>
-          <div class="metric-box">
-            <span class="telemetry-label">LOGGED WEIGHT / BMI</span>
-            <span id="summary-biometrics" class="telemetry-value mono-num">---</span>
-          </div>
-        </div>
-
-        <div class="data-table-wrap" style="margin-bottom: 14px;">
-          <table class="clinical-table">
-            <thead>
-              <tr>
-                <th>EXERCISE</th>
-                <th>STATUS</th>
-                <th>DURATION</th>
-                <th>EST. KCAL</th>
-              </tr>
-            </thead>
-            <tbody id="summary-breakdown-body"></tbody>
-          </table>
-        </div>
-
-        <div class="btn-group">
-          <button type="button" id="btn-summary-new" class="btn btn-primary">START NEW SESSION</button>
-          <button type="button" id="btn-summary-calendar" class="btn">OPEN CALENDAR</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         VIEW 4: INTERACTIVE MOBILE CALENDAR (DEC 1, 2026 - DEC 31, 2027)
-         ===================================================================== -->
-    <section id="view-calendar" class="hidden" aria-label="Workout Calendar">
-      <div class="panel">
-        <h2 class="section-title">
-          <span>CALENDAR LOG</span>
-          <span class="mono-num">2026-12 TO 2027-12</span>
-        </h2>
-
-        <div class="calendar-header">
-          <button type="button" id="btn-cal-prev" class="calendar-nav-btn">PREV</button>
-          <div id="cal-month-label" class="calendar-month-label">DECEMBER 2026</div>
-          <button type="button" id="btn-cal-next" class="calendar-nav-btn">NEXT</button>
-        </div>
-
-        <div class="calendar-weekdays" aria-hidden="true">
-          <div class="calendar-weekday">SUN</div>
-          <div class="calendar-weekday">MON</div>
-          <div class="calendar-weekday">TUE</div>
-          <div class="calendar-weekday">WED</div>
-          <div class="calendar-weekday">THU</div>
-          <div class="calendar-weekday">FRI</div>
-          <div class="calendar-weekday">SAT</div>
-        </div>
-
-        <div id="calendar-days-grid" class="calendar-days" role="grid"></div>
-
-        <div class="calendar-legend">
-          <span class="legend-item">
-            <span class="legend-swatch logged"></span>
-            <span>WORKOUT LOGGED</span>
-          </span>
-          <span class="legend-item">
-            <span class="legend-swatch selected"></span>
-            <span>SELECTED DATE</span>
-          </span>
-        </div>
-
-        <!-- Dedicated Day Log Panel -->
-        <div class="panel-black" id="day-log-panel" style="margin-bottom: 0;">
-          <h3 class="section-title">
-            <span>DAY LOG PANEL</span>
-            <span id="day-log-date" class="mono-num">2026-12-01</span>
-          </h3>
-          <div id="day-log-content">
-            NO DATA RECORDED FOR THIS DATE.
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         VIEW 5: DATA / PROFILE VIEW (BIOMETRICS, IMAGE URLS, JSON BACKUP)
-         ===================================================================== -->
-    <section id="view-data" class="hidden" aria-label="Data and Profile Management">
-
-      <!-- 5A. Manual Biometrics Update -->
-      <div class="panel">
-        <h2 class="section-title">
-          <span>BIOMETRIC PROFILE</span>
-          <span id="data-bio-updated" class="mono-num">---</span>
-        </h2>
-
-        <div id="data-bio-summary" class="status-box" style="margin-top: 0;">---</div>
-
-        <form id="data-bio-form" novalidate>
-          <div class="form-grid-2">
-            <div class="form-group">
-              <label for="data-height" class="label-clinical">HEIGHT (CM)</label>
-              <input type="number" id="data-height" step="0.1" min="50" max="260" required>
-            </div>
-            <div class="form-group">
-              <label for="data-weight" class="label-clinical">WEIGHT (KG)</label>
-              <input type="number" id="data-weight" step="0.1" min="20" max="350" required>
-            </div>
-          </div>
-          <button type="submit" class="btn btn-primary">UPDATE BIOMETRICS</button>
-        </form>
-        <div id="data-bio-message" class="status-box hidden"></div>
-      </div>
-
-      <!-- 5B. Active Days Counter Management -->
-      <div class="panel">
-        <h2 class="section-title">
-          <span>ACTIVE DAYS COUNTER</span>
-          <span id="data-active-days-count" class="mono-num">0 DAYS</span>
-        </h2>
-
-        <p style="font-size: 12px; margin-bottom: 12px;">
-          CUMULATIVE UNIQUE WORKOUT DATES PERSIST ACROSS SESSIONS AND LOGOUTS. MANUAL RESET CLEARS ONLY THE COUNTER.
-        </p>
-
-        <button type="button" id="btn-reset-active-days" class="btn">RESET ACTIVE DAYS COUNTER</button>
-
-        <div id="reset-days-confirm-box" class="confirm-inline-box hidden">
-          <div class="status-box status-box-inverted" style="margin-top: 0;">
-            CONFIRM PERMANENT RESET OF ACTIVE DAYS COUNTER TO 0?
-          </div>
-          <div class="btn-group">
-            <button type="button" id="btn-confirm-reset-days" class="btn btn-primary">CONFIRM RESET</button>
-            <button type="button" id="btn-cancel-reset-days" class="btn">CANCEL</button>
-          </div>
-        </div>
-        <div id="data-days-message" class="status-box hidden"></div>
-      </div>
-
-      <!-- 5C. Custom Exercise Image URL Manager -->
-      <div class="panel">
-        <h2 class="section-title">
-          <span>EXERCISE VISUAL REFERENCE URLS</span>
-          <span class="mono-num">PER ACCOUNT</span>
-        </h2>
-        <p style="font-size: 12px; margin-bottom: 12px;">
-          PASTE DIRECT IMAGE URLS FOR EACH EXERCISE. OVERRIDES CODE DEFAULTS AND SAVES TO LOCAL STORAGE.
-        </p>
-        <div id="image-url-manager-list"></div>
-        <div id="data-image-message" class="status-box hidden"></div>
-      </div>
-
-      <!-- 5D. JSON Export / Import Backup System -->
-      <div class="panel">
-        <h2 class="section-title">
-          <span>JSON BACKUP &amp; RESTORE</span>
-          <span class="mono-num">PORTABLE</span>
-        </h2>
-
-        <p style="font-size: 12px; margin-bottom: 12px;">
-          EXPORT FULL ACCOUNT HISTORY (BIOMETRICS, ACTIVE DAYS, WORKOUT LOGS, CUSTOM IMAGE URLS) OR RESTORE FROM BACKUP.
-        </p>
-
-        <div class="btn-group" style="margin-bottom: 16px;">
-          <button type="button" id="btn-export-json" class="btn btn-primary">EXPORT JSON FILE</button>
-          <button type="button" id="btn-copy-json" class="btn">COPY JSON TO CLIPBOARD</button>
-        </div>
-
+      <form id="auth-form" autocomplete="off">
         <div class="form-group">
-          <label for="input-import-file" class="label-clinical">IMPORT JSON FILE</label>
-          <input type="file" id="input-import-file" class="file-input-box" accept=".json,application/json">
+          <label for="auth-username">USERNAME</label>
+          <input id="auth-username" type="text" required minlength="2" maxlength="32" placeholder="ENTER USERNAME">
         </div>
-
         <div class="form-group">
-          <label for="textarea-import-json" class="label-clinical">RESTORE FROM JSON (PASTE FALLBACK FOR MOBILE)</label>
-          <textarea id="textarea-import-json" placeholder="PASTE EXPORTED JSON BACKUP HERE"></textarea>
+          <label for="auth-password">PASSWORD</label>
+          <input id="auth-password" type="password" required minlength="4" maxlength="64" placeholder="ENTER PASSWORD">
         </div>
-
-        <button type="button" id="btn-restore-json" class="btn btn-primary">RESTORE FROM JSON</button>
-
-        <div id="data-backup-message" class="status-box hidden"></div>
-      </div>
-
-      <!-- 5E. Session Control -->
-      <div class="panel">
-        <h2 class="section-title">
-          <span>ACCOUNT SESSION</span>
-        </h2>
-        <button type="button" id="btn-data-signout" class="btn btn-block">SIGN OUT</button>
-      </div>
-    </section>
-
+        <button id="auth-submit-btn" type="submit" class="btn-primary" style="width:100%;">SIGN IN</button>
+      </form>
+    </div>
   </main>
 
-  <script>
-    "use strict";
-
-    /* =========================================================================
-       SECTION 1: EXERCISES & ROUTINES CONFIGURATION
-       Paste direct Google image URLs into each exercise's `imageUrl` property
-       below, OR paste them directly inside the app on mobile.
-       ========================================================================= */
-    const EXERCISES = {
-      // ROUTINE A EXERCISES
-      reverse_lunges: {
-        id: "reverse_lunges",
-        routine: "A",
-        name: "Reverse Lunges",
-        target: "Quadriceps, Glutes, Hamstrings",
-        minSeconds: 30,
-        maxSeconds: 60,
-        met: 5.0,
-        instructions: "Stand upright with feet hip-width apart. Step one foot backward and lower the rear knee toward the floor until both knees form roughly 90-degree angles. Keep the front shin vertical and torso upright. Drive through the front heel to return to the starting position. Alternate legs continuously.",
-        imageUrl: "" // PASTE EXERCISE IMAGE URL HERE
-      },
-      incline_push_ups: {
-        id: "incline_push_ups",
-        routine: "A",
-        name: "Incline Push-Ups",
-        target: "Pectorals, Anterior Deltoids, Triceps",
-        minSeconds: 30,
-        maxSeconds: 60,
-        met: 4.5,
-        instructions: "Place hands slightly wider than shoulder-width apart on an elevated, stable surface (countertop, sturdy table, or wall). Maintain a rigid straight line from head to heels with core braced. Lower the chest slowly until it nears the edge of the surface, then press back up to full arm extension.",
-        imageUrl: "" // PASTE EXERCISE IMAGE URL HERE
-      },
-      shadow_badminton: {
-        id: "shadow_badminton",
-        routine: "A",
-        name: "Shadow Badminton Footwork & Swings",
-        target: "Cardiovascular System, Forearms, Shoulders",
-        minSeconds: 40,
-        maxSeconds: 90,
-        met: 7.0,
-        instructions: "Assume an athletic half-squat stance. Perform two rapid lateral shuffle steps to the left, execute a forceful overhead smash or forehand drive motion while clenching the fist tightly at the point of impact to engage forearm flexors, then shuffle right and repeat.",
-        imageUrl: "" // PASTE EXERCISE IMAGE URL HERE
-      },
-      standing_cross_body_crunches: {
-        id: "standing_cross_body_crunches",
-        routine: "A",
-        name: "Standing Cross-Body Crunches",
-        target: "Obliques, Rectus Abdominis, Hip Flexors",
-        minSeconds: 30,
-        maxSeconds: 60,
-        met: 4.0,
-        instructions: "Stand tall with fingertips placed lightly behind the ears and elbows wide. Drive the right knee upward while rotating the torso to bring the left elbow toward the knee. Return to standing and immediately repeat on the opposite side without rounding the lumbar spine.",
-        imageUrl: "" // PASTE EXERCISE IMAGE URL HERE
-      },
-
-      // ROUTINE B EXERCISES
-      brisk_marching: {
-        id: "brisk_marching",
-        routine: "B",
-        name: "Brisk Marching in Place",
-        target: "Cardiovascular System, Lower Body Endurance",
-        minSeconds: 180,
-        maxSeconds: 600,
-        met: 4.0,
-        instructions: "Stand upright and march continuously at a brisk cadence, lifting knees to hip height while swinging bent arms forcefully in opposition to elevate heart rate without high joint impact.",
-        imageUrl: "" // PASTE EXERCISE IMAGE URL HERE
-      },
-      standing_side_bends: {
-        id: "standing_side_bends",
-        routine: "B",
-        name: "Standing Side Bends & Torso Rotations",
-        target: "Internal/External Obliques, Spinal Stabilizers",
-        minSeconds: 60,
-        maxSeconds: 180,
-        met: 2.5,
-        instructions: "Stand with feet shoulder-width apart. Reach one arm overhead and bend laterally at the waist to the opposite side, keeping hips squared forward. Return to center, switch arms, and alternate with controlled horizontal torso twists.",
-        imageUrl: "" // PASTE EXERCISE IMAGE URL HERE
-      },
-      wall_sit_towel_squeeze: {
-        id: "wall_sit_towel_squeeze",
-        routine: "B",
-        name: "Wall Sit with Isometric Towel Squeeze",
-        target: "Quadriceps, Forearms, Grip Strength",
-        minSeconds: 30,
-        maxSeconds: 60,
-        met: 3.5,
-        instructions: "Press back flat against a wall and slide down until knees are bent between 45 and 60 degrees. Hold this static position while gripping a rolled bath towel with both hands and twisting forcefully in opposite directions, alternating twist direction every 5 seconds.",
-        imageUrl: "" // PASTE EXERCISE IMAGE URL HERE
-      }
-    };
-
-    const ROUTINES = {
-      A: {
-        id: "A",
-        label: "ROUTINE A",
-        title: "ROUTINE A: HIGH-INTENSITY FULL-BODY CIRCUIT",
-        exerciseIds: [
-          "reverse_lunges",
-          "incline_push_ups",
-          "shadow_badminton",
-          "standing_cross_body_crunches"
-        ]
-      },
-      B: {
-        id: "B",
-        label: "ROUTINE B",
-        title: "ROUTINE B: LOW-IMPACT CARDIO & CORE FLUSH",
-        exerciseIds: [
-          "brisk_marching",
-          "standing_side_bends",
-          "wall_sit_towel_squeeze"
-        ]
-      }
-    };
-
-    /* =========================================================================
-       SECTION 2: CONSTANTS & STORAGE LAYER
-       ========================================================================= */
-    const STORAGE_KEY_DB = "CLINICAL_FT_DB_V1";
-    const STORAGE_KEY_SESSION = "CLINICAL_FT_ACTIVE_USER_V1";
-    const THIRTY_DAYS_MS = 2592000000; // 30 * 24 * 60 * 60 * 1000
-
-    // Calendar strictly bounded to December 2026 - December 2027
-    const CAL_MIN_YEAR = 2026;
-    const CAL_MIN_MONTH = 11; // 0-indexed: 11 = December
-    const CAL_MAX_YEAR = 2027;
-    const CAL_MAX_MONTH = 11; // 0-indexed: 11 = December
-
-    const MONTH_NAMES = [
-      "JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE",
-      "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"
-    ];
-
-    /**
-     * Loads the multi-user database from localStorage safely.
-     */
-    function loadDatabase() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY_DB);
-        if (!raw) return { users: {} };
-        const parsed = JSON.parse(raw);
-        if (!parsed || typeof parsed !== "object" || typeof parsed.users !== "object") {
-          return { users: {} };
-        }
-        return parsed;
-      } catch (err) {
-        return { users: {} };
-      }
-    }
-
-    /**
-     * Persists the multi-user database to localStorage.
-     */
-    function saveDatabase(db) {
-      try {
-        localStorage.setItem(STORAGE_KEY_DB, JSON.stringify(db));
-        return true;
-      } catch (err) {
-        return false;
-      }
-    }
-
-    /**
-     * Simple deterministic password hash (works offline, HTTP, file://, HTTPS).
-     */
-    function hashPassword(password) {
-      let hash = 5381;
-      for (let i = 0; i < password.length; i++) {
-        hash = ((hash << 5) + hash) ^ password.charCodeAt(i);
-      }
-      return "H_" + (hash >>> 0).toString(16);
-    }
-
-    /* =========================================================================
-       SECTION 3: APPLICATION STATE & UTILITY FUNCTIONS
-       ========================================================================= */
-    const appState = {
-      authMode: "login", // "login" | "register"
-      currentUser: null, // username key
-      currentView: "auth", // "auth" | "biometrics" | "workout" | "calendar" | "data"
-      selectedRoutine: "A",
-      workoutDate: getLocalDateISO(),
-      workoutEntries: {}, // keyed by exerciseId
-      activeExerciseId: null,
-      timerInterval: null,
-      inlineUrlOpen: {}, // keyed by exerciseId -> boolean
-      calYear: 2026,
-      calMonth: 11, // December 2026
-      calSelectedDate: "2026-12-01"
-    };
-
-    /**
-     * Returns local calendar date formatted strictly as YYYY-MM-DD.
-     */
-    function getLocalDateISO(dateObj) {
-      const d = dateObj || new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, "0");
-      const day = String(d.getDate()).padStart(2, "0");
-      return y + "-" + m + "-" + day;
-    }
-
-    /**
-     * Formats seconds into MM:SS (Xs).
-     */
-    function formatDurationClinical(totalSeconds) {
-      const sec = Math.max(0, Math.floor(totalSeconds));
-      const mins = Math.floor(sec / 60);
-      const rem = sec % 60;
-      const mm = String(mins).padStart(2, "0");
-      const ss = String(rem).padStart(2, "0");
-      return mm + ":" + ss + " (" + sec + "s)";
-    }
-
-    /**
-     * Calculates BMI (1 decimal place) and standard clinical category.
-     */
-    function calculateBMI(heightCm, weightKg) {
-      const heightM = heightCm / 100;
-      const rawBmi = weightKg / (heightM * heightM);
-      const bmi = Number(rawBmi.toFixed(1));
-      let category = "OBESE";
-      if (bmi < 18.5) {
-        category = "UNDERWEIGHT";
-      } else if (bmi < 25.0) {
-        category = "NORMAL";
-      } else if (bmi < 30.0) {
-        category = "OVERWEIGHT";
-      }
-      return { bmi, category };
-    }
-
-    /**
-     * Calculates estimated calories burned using MET * weight_kg * (duration_seconds / 3600).
-     */
-    function calculateCalories(met, weightKg, durationSeconds) {
-      if (!durationSeconds || durationSeconds <= 0) return 0;
-      return Number((met * weightKg * (durationSeconds / 3600)).toFixed(2));
-    }
-
-    /**
-     * Escapes HTML special characters to prevent injection when rendering strings.
-     */
-    function escapeHtml(str) {
-      if (str === null || str === undefined) return "";
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    /**
-     * Displays a message inside a clinical status box element.
-     */
-    function showBoxMessage(elementId, text, inverted) {
-      const el = document.getElementById(elementId);
-      if (!el) return;
-      el.textContent = text;
-      el.classList.remove("hidden");
-      if (inverted) {
-        el.classList.add("status-box-inverted");
-      } else {
-        el.classList.remove("status-box-inverted");
-      }
-    }
-
-    /**
-     * Hides a status box element.
-     */
-    function hideBoxMessage(elementId) {
-      const el = document.getElementById(elementId);
-      if (el) el.classList.add("hidden");
-    }
-
-    /**
-     * Copies text to clipboard using document.execCommand('copy') for iframe and mobile compatibility.
-     */
-    function copyTextToClipboard(text) {
-      const temp = document.createElement("textarea");
-      temp.value = text;
-      temp.setAttribute("readonly", "");
-      temp.style.position = "fixed";
-      temp.style.left = "-9999px";
-      document.body.appendChild(temp);
-      temp.select();
-      temp.setSelectionRange(0, temp.value.length);
-      let ok = false;
-      try {
-        ok = document.execCommand("copy");
-      } catch (err) {
-        ok = false;
-      }
-      document.body.removeChild(temp);
-      return ok;
-    }
-
-    /**
-     * Retrieves the currently signed-in user record from localStorage.
-     */
-    function getActiveUserRecord() {
-      if (!appState.currentUser) return null;
-      const db = loadDatabase();
-      return db.users[appState.currentUser] || null;
-    }
-
-    /**
-     * Updates the active user record in localStorage using a mutator callback.
-     */
-    function updateActiveUserRecord(mutatorFn) {
-      if (!appState.currentUser) return null;
-      const db = loadDatabase();
-      const user = db.users[appState.currentUser];
-      if (!user) return null;
-      mutatorFn(user);
-      saveDatabase(db);
-      return user;
-    }
-
-    /**
-     * Resolves the effective image URL for an exercise (user override or code default).
-     */
-    function getEffectiveImageUrl(exerciseId, userRecord) {
-      const user = userRecord || getActiveUserRecord();
-      const customMap = (user && user.customImageUrls) ? user.customImageUrls : {};
-      const customUrl = typeof customMap[exerciseId] === "string" ? customMap[exerciseId].trim() : "";
-      if (customUrl) return customUrl;
-      const def = EXERCISES[exerciseId];
-      return def && typeof def.imageUrl === "string" ? def.imageUrl.trim() : "";
-    }
-
-    /**
-     * Determines if the user must pass through the Biometrics Gate (missing or >= 30 days elapsed).
-     */
-    function isBiometricsRequired(user) {
-      if (!user || !user.biometrics || !user.biometrics.updatedAt) {
-        return { required: true, reason: "INITIAL BIOMETRIC ENTRY REQUIRED BEFORE ACCESS." };
-      }
-      const elapsed = Date.now() - Number(user.biometrics.updatedAt);
-      if (elapsed >= THIRTY_DAYS_MS) {
-        return { required: true, reason: "30 DAYS ELAPSED SINCE LAST ENTRY. BIOMETRIC RE-ENTRY REQUIRED." };
-      }
-      return { required: false, reason: "" };
-    }
-
-    /* =========================================================================
-       SECTION 4: AUTHENTICATION & BIOMETRICS GATE
-       ========================================================================= */
-    function updateAuthAccountCounter() {
-      const db = loadDatabase();
-      const count = Object.keys(db.users).length;
-      const infoEl = document.getElementById("auth-accounts-info");
-      if (infoEl) {
-        infoEl.textContent = "LOCAL ACCOUNTS STORED ON DEVICE: " + count;
-      }
-    }
-
-    function setAuthMode(mode) {
-      appState.authMode = mode;
-      const tabLogin = document.getElementById("tab-login");
-      const tabRegister = document.getElementById("tab-register");
-      const confirmWrap = document.getElementById("auth-confirm-wrap");
-      const submitBtn = document.getElementById("auth-submit-btn");
-
-      if (mode === "register") {
-        tabLogin.classList.remove("active");
-        tabLogin.setAttribute("aria-selected", "false");
-        tabRegister.classList.add("active");
-        tabRegister.setAttribute("aria-selected", "true");
-        confirmWrap.classList.remove("hidden");
-        submitBtn.textContent = "CREATE ACCOUNT";
-      } else {
-        tabRegister.classList.remove("active");
-        tabRegister.setAttribute("aria-selected", "false");
-        tabLogin.classList.add("active");
-        tabLogin.setAttribute("aria-selected", "true");
-        confirmWrap.classList.add("hidden");
-        submitBtn.textContent = "SIGN IN";
-      }
-      hideBoxMessage("auth-message");
-    }
-
-    function handleAuthSubmit(event) {
-      event.preventDefault();
-      hideBoxMessage("auth-message");
-
-      const usernameRaw = document.getElementById("auth-username").value.trim();
-      const password = document.getElementById("auth-password").value;
-      const passwordConfirm = document.getElementById("auth-password-confirm").value;
-
-      if (!usernameRaw || !password) {
-        showBoxMessage("auth-message", "ERROR: USERNAME AND PASSWORD ARE REQUIRED.", true);
-        return;
-      }
-
-      const usernameKey = usernameRaw.toLowerCase();
-      const db = loadDatabase();
-
-      if (appState.authMode === "register") {
-        if (usernameRaw.length < 2 || usernameRaw.length > 32) {
-          showBoxMessage("auth-message", "ERROR: USERNAME MUST BE 2 TO 32 CHARACTERS.", true);
-          return;
-        }
-        if (password.length < 4) {
-          showBoxMessage("auth-message", "ERROR: PASSWORD MUST BE AT LEAST 4 CHARACTERS.", true);
-          return;
-        }
-        if (password !== passwordConfirm) {
-          showBoxMessage("auth-message", "ERROR: PASSWORD CONFIRMATION DOES NOT MATCH.", true);
-          return;
-        }
-        if (db.users[usernameKey]) {
-          showBoxMessage("auth-message", "ERROR: USERNAME ALREADY EXISTS ON THIS DEVICE.", true);
-          return;
-        }
-
-        db.users[usernameKey] = {
-          username: usernameRaw,
-          passwordHash: hashPassword(password),
-          createdAt: Date.now(),
-          biometrics: null,
-          activeDays: [],
-          sessions: [],
-          customImageUrls: {}
-        };
-        saveDatabase(db);
-        updateAuthAccountCounter();
-        completeSignIn(usernameKey);
-      } else {
-        const user = db.users[usernameKey];
-        if (!user || user.passwordHash !== hashPassword(password)) {
-          showBoxMessage("auth-message", "ERROR: INVALID USERNAME OR PASSWORD.", true);
-          return;
-        }
-        completeSignIn(usernameKey);
-      }
-    }
-
-    function completeSignIn(usernameKey) {
-      appState.currentUser = usernameKey;
-      try {
-        localStorage.setItem(STORAGE_KEY_SESSION, usernameKey);
-      } catch (err) {
-        // Ignore storage quota issues
-      }
-      document.getElementById("auth-form").reset();
-      hideBoxMessage("auth-message");
-
-      const user = getActiveUserRecord();
-      const bioCheck = isBiometricsRequired(user);
-      if (bioCheck.required) {
-        openBiometricsGate(bioCheck.reason);
-      } else {
-        initializeWorkoutState("A");
-        initCalendarDefaultDate();
-        navigateTo("workout");
-      }
-    }
-
-    function signOutUser() {
-      stopActiveTimer();
-      appState.currentUser = null;
-      appState.workoutEntries = {};
-      appState.activeExerciseId = null;
-      appState.inlineUrlOpen = {};
-      try {
-        localStorage.removeItem(STORAGE_KEY_SESSION);
-      } catch (err) {
-        // Ignore
-      }
-      updateAuthAccountCounter();
-      setAuthMode("login");
-      showView("auth");
-    }
-
-    function openBiometricsGate(reasonText) {
-      const user = getActiveUserRecord();
-      document.getElementById("bio-gate-user").textContent = user ? user.username : "---";
-      document.getElementById("bio-gate-reason").textContent = reasonText;
-
-      const heightInput = document.getElementById("gate-height");
-      const weightInput = document.getElementById("gate-weight");
-      if (user && user.biometrics) {
-        heightInput.value = user.biometrics.heightCm;
-        weightInput.value = user.biometrics.weightKg;
-      } else {
-        heightInput.value = "";
-        weightInput.value = "";
-      }
-      hideBoxMessage("bio-gate-message");
-      showView("biometrics");
-    }
-
-    function handleBiometricsGateSubmit(event) {
-      event.preventDefault();
-      hideBoxMessage("bio-gate-message");
-
-      const heightCm = parseFloat(document.getElementById("gate-height").value);
-      const weightKg = parseFloat(document.getElementById("gate-weight").value);
-
-      if (!isFinite(heightCm) || heightCm < 50 || heightCm > 260) {
-        showBoxMessage("bio-gate-message", "ERROR: ENTER VALID HEIGHT BETWEEN 50 AND 260 CM.", true);
-        return;
-      }
-      if (!isFinite(weightKg) || weightKg < 20 || weightKg > 350) {
-        showBoxMessage("bio-gate-message", "ERROR: ENTER VALID WEIGHT BETWEEN 20 AND 350 KG.", true);
-        return;
-      }
-
-      const calc = calculateBMI(heightCm, weightKg);
-      updateActiveUserRecord(function (user) {
-        user.biometrics = {
-          heightCm: Number(heightCm.toFixed(1)),
-          weightKg: Number(weightKg.toFixed(1)),
-          bmi: calc.bmi,
-          category: calc.category,
-          updatedAt: Date.now()
-        };
-      });
-
-      initializeWorkoutState("A");
-      initCalendarDefaultDate();
-      navigateTo("workout");
-    }
-
-    /* =========================================================================
-       SECTION 5: NAVIGATION & PERSISTENT HEADER RENDERER
-       ========================================================================= */
-    function renderHeader() {
-      const header = document.getElementById("app-header");
-      const user = getActiveUserRecord();
-
-      if (!user || appState.currentView === "auth" || appState.currentView === "biometrics") {
-        header.classList.add("hidden");
-        return;
-      }
-
-      header.classList.remove("hidden");
-      document.getElementById("hdr-username").textContent = user.username;
-
-      if (user.biometrics) {
-        document.getElementById("hdr-bmi").textContent =
-          user.biometrics.bmi.toFixed(1) + " (" + user.biometrics.category + ")";
-      } else {
-        document.getElementById("hdr-bmi").textContent = "---";
-      }
-
-      const activeDaysCount = Array.isArray(user.activeDays) ? user.activeDays.length : 0;
-      document.getElementById("hdr-active-days").textContent = String(activeDaysCount);
-
-      const navButtons = document.querySelectorAll(".nav-btn[data-nav]");
-      navButtons.forEach(function (btn) {
-        if (btn.getAttribute("data-nav") === appState.currentView) {
-          btn.classList.add("active");
-        } else {
-          btn.classList.remove("active");
-        }
-      });
-    }
-
-    function showView(viewName) {
-      appState.currentView = viewName;
-      const views = ["auth", "biometrics", "workout", "calendar", "data"];
-      views.forEach(function (v) {
-        const el = document.getElementById("view-" + v);
-        if (el) {
-          if (v === viewName) {
-            el.classList.remove("hidden");
-          } else {
-            el.classList.add("hidden");
-          }
-        }
-      });
-      renderHeader();
-    }
-
-    function navigateTo(viewName) {
-      const user = getActiveUserRecord();
-      if (!user) {
-        showView("auth");
-        return;
-      }
-
-      // Enforce 30-day biometrics check on every view switch
-      const bioCheck = isBiometricsRequired(user);
-      if (bioCheck.required) {
-        stopActiveTimer();
-        openBiometricsGate(bioCheck.reason);
-        return;
-      }
-
-      showView(viewName);
-
-      if (viewName === "workout") {
-        renderWorkoutView();
-      } else if (viewName === "calendar") {
-        renderCalendarView();
-      } else if (viewName === "data") {
-        renderDataView();
-      }
-    }
-
-    /* =========================================================================
-       SECTION 6: WORKOUT TIMER ENGINE
-       ========================================================================= */
-    function initializeWorkoutState(routineId) {
-      stopActiveTimer();
-      appState.selectedRoutine = routineId;
-      appState.activeExerciseId = null;
-      appState.workoutEntries = {};
-
-      const routine = ROUTINES[routineId];
-      routine.exerciseIds.forEach(function (exId) {
-        appState.workoutEntries[exId] = {
-          exerciseId: exId,
-          status: "PENDING", // PENDING | ACTIVE | COMPLETED | PARTIAL | SKIPPED
-          accumulatedMs: 0,
-          startTimestamp: null,
-          durationSeconds: 0,
-          underMinPrompt: false,
-          calories: 0
-        };
-      });
-
-      const dateInput = document.getElementById("workout-date-input");
-      if (dateInput && !dateInput.value) {
-        dateInput.value = appState.workoutDate;
-      }
-
-      document.getElementById("session-summary-panel").classList.add("hidden");
-      document.getElementById("session-control-panel").classList.remove("hidden");
-      document.getElementById("finish-confirm-box").classList.add("hidden");
-      hideBoxMessage("workout-global-notice");
-    }
-
-    function getCurrentElapsedSeconds(entry) {
-      let totalMs = entry.accumulatedMs;
-      if (entry.status === "ACTIVE" && entry.startTimestamp !== null) {
-        totalMs += (Date.now() - entry.startTimestamp);
-      }
-      return Math.floor(totalMs / 1000);
-    }
-
-    function stopActiveTimer() {
-      if (appState.timerInterval !== null) {
-        clearInterval(appState.timerInterval);
-        appState.timerInterval = null;
-      }
-    }
-
-    /**
-     * Live tick updates ONLY the stopwatch digits and over-maximum alert banner
-     * to prevent DOM re-render flicker during touch interactions.
-     */
-    function startTickLoop() {
-      stopActiveTimer();
-      appState.timerInterval = setInterval(function () {
-        if (!appState.activeExerciseId) {
-          stopActiveTimer();
-          return;
-        }
-        const entry = appState.workoutEntries[appState.activeExerciseId];
-        const ex = EXERCISES[appState.activeExerciseId];
-        if (!entry || entry.status !== "ACTIVE") {
-          stopActiveTimer();
-          return;
-        }
-        const elapsedSec = getCurrentElapsedSeconds(entry);
-        const displayEl = document.getElementById("timer-display-" + ex.id);
-        if (displayEl) {
-          displayEl.textContent = formatDurationClinical(elapsedSec);
-        }
-        const maxAlertEl = document.getElementById("max-alert-" + ex.id);
-        if (maxAlertEl) {
-          if (elapsedSec > ex.maxSeconds) {
-            maxAlertEl.classList.remove("hidden");
-          } else {
-            maxAlertEl.classList.add("hidden");
-          }
-        }
-      }, 200);
-    }
-
-    function handleSelectRoutine(routineId) {
-      if (appState.activeExerciseId) {
-        showBoxMessage("workout-global-notice", "STOP ACTIVE EXERCISE TIMER BEFORE SWITCHING ROUTINES.", true);
-        return;
-      }
-      initializeWorkoutState(routineId);
-      renderWorkoutView();
-    }
-
-    function startExercise(exId) {
-      hideBoxMessage("workout-global-notice");
-      if (appState.activeExerciseId && appState.activeExerciseId !== exId) {
-        showBoxMessage("workout-global-notice", "ANOTHER EXERCISE TIMER IS CURRENTLY RUNNING. STOP IT FIRST.", true);
-        return;
-      }
-
-      const entry = appState.workoutEntries[exId];
-      if (!entry) return;
-
-      // If starting fresh from COMPLETED/PARTIAL/SKIPPED, reset that exercise first
-      if (entry.status === "COMPLETED" || entry.status === "PARTIAL" || entry.status === "SKIPPED") {
-        entry.accumulatedMs = 0;
-        entry.durationSeconds = 0;
-        entry.calories = 0;
-      }
-
-      entry.status = "ACTIVE";
-      entry.underMinPrompt = false;
-      entry.startTimestamp = Date.now();
-      appState.activeExerciseId = exId;
-
-      renderWorkoutView();
-      startTickLoop();
-    }
-
-    function stopOrCompleteExercise(exId) {
-      hideBoxMessage("workout-global-notice");
-      const entry = appState.workoutEntries[exId];
-      const ex = EXERCISES[exId];
-      if (!entry || entry.status !== "ACTIVE") return;
-
-      // Freeze elapsed time
-      entry.accumulatedMs += (Date.now() - entry.startTimestamp);
-      entry.startTimestamp = null;
-      stopActiveTimer();
-      appState.activeExerciseId = null;
-
-      const elapsedSec = Math.floor(entry.accumulatedMs / 1000);
-      entry.durationSeconds = elapsedSec;
-
-      if (elapsedSec < ex.minSeconds) {
-        // Under-minimum threshold warning: pause and present options
-        entry.status = "PENDING";
-        entry.underMinPrompt = true;
-        renderWorkoutView();
-        return;
-      }
-
-      // Threshold met: finalize as COMPLETED
-      const user = getActiveUserRecord();
-      const weightKg = user && user.biometrics ? user.biometrics.weightKg : 70;
-      entry.status = "COMPLETED";
-      entry.underMinPrompt = false;
-      entry.calories = calculateCalories(ex.met, weightKg, elapsedSec);
-
-      renderWorkoutView();
-    }
-
-    function resumeUnderMinExercise(exId) {
-      hideBoxMessage("workout-global-notice");
-      if (appState.activeExerciseId) {
-        showBoxMessage("workout-global-notice", "STOP ACTIVE EXERCISE TIMER BEFORE RESUMING.", true);
-        return;
-      }
-      const entry = appState.workoutEntries[exId];
-      if (!entry) return;
-
-      entry.underMinPrompt = false;
-      entry.status = "ACTIVE";
-      entry.startTimestamp = Date.now();
-      appState.activeExerciseId = exId;
-
-      renderWorkoutView();
-      startTickLoop();
-    }
-
-    function logPartialExercise(exId) {
-      const entry = appState.workoutEntries[exId];
-      const ex = EXERCISES[exId];
-      if (!entry) return;
-
-      const user = getActiveUserRecord();
-      const weightKg = user && user.biometrics ? user.biometrics.weightKg : 70;
-      const elapsedSec = Math.floor(entry.accumulatedMs / 1000);
-
-      entry.status = "PARTIAL";
-      entry.underMinPrompt = false;
-      entry.durationSeconds = elapsedSec;
-      entry.calories = calculateCalories(ex.met, weightKg, elapsedSec);
-
-      renderWorkoutView();
-    }
-
-    function skipExercise(exId) {
-      hideBoxMessage("workout-global-notice");
-      const entry = appState.workoutEntries[exId];
-      if (!entry) return;
-
-      if (appState.activeExerciseId === exId) {
-        stopActiveTimer();
-        appState.activeExerciseId = null;
-      }
-
-      entry.status = "SKIPPED";
-      entry.accumulatedMs = 0;
-      entry.startTimestamp = null;
-      entry.durationSeconds = 0;
-      entry.underMinPrompt = false;
-      entry.calories = 0;
-
-      renderWorkoutView();
-    }
-
-    function toggleInlineUrlEditor(exId) {
-      appState.inlineUrlOpen[exId] = !appState.inlineUrlOpen[exId];
-      renderWorkoutView();
-    }
-
-    function saveInlineImageUrl(exId) {
-      const input = document.getElementById("inline-url-input-" + exId);
-      if (!input) return;
-      const urlVal = input.value.trim();
-
-      updateActiveUserRecord(function (user) {
-        if (!user.customImageUrls) user.customImageUrls = {};
-        if (urlVal) {
-          user.customImageUrls[exId] = urlVal;
-        } else {
-          delete user.customImageUrls[exId];
-        }
-      });
-
-      appState.inlineUrlOpen[exId] = false;
-      renderWorkoutView();
-    }
-
-    function clearInlineImageUrl(exId) {
-      updateActiveUserRecord(function (user) {
-        if (user.customImageUrls) {
-          delete user.customImageUrls[exId];
-        }
-      });
-      appState.inlineUrlOpen[exId] = false;
-      renderWorkoutView();
-    }
-
-    function renderWorkoutView() {
-      const routine = ROUTINES[appState.selectedRoutine];
-      const user = getActiveUserRecord();
-
-      document.getElementById("workout-routine-code").textContent = routine.label;
-      document.getElementById("routine-description-bar").textContent = routine.title;
-
-      const btnA = document.getElementById("btn-select-a");
-      const btnB = document.getElementById("btn-select-b");
-      if (appState.selectedRoutine === "A") {
-        btnA.classList.add("active");
-        btnB.classList.remove("active");
-      } else {
-        btnB.classList.add("active");
-        btnA.classList.remove("active");
-      }
-
-      const dateInput = document.getElementById("workout-date-input");
-      dateInput.value = appState.workoutDate;
-
-      const listEl = document.getElementById("exercise-list");
-      let html = "";
-
-      routine.exerciseIds.forEach(function (exId, index) {
-        const ex = EXERCISES[exId];
-        const entry = appState.workoutEntries[exId];
-        const elapsedSec = getCurrentElapsedSeconds(entry);
-        const isRunning = entry.status === "ACTIVE";
-        const isOverMax = isRunning && elapsedSec > ex.maxSeconds;
-        const effectiveUrl = getEffectiveImageUrl(exId, user);
-        const editorOpen = Boolean(appState.inlineUrlOpen[exId]);
-
-        const badgeInverted = (entry.status === "ACTIVE" || entry.status === "COMPLETED") ? " inverted" : "";
-        const cardActiveClass = isRunning ? " is-active" : "";
-
-        // Visual Reference Box HTML
-        let visualFrameHtml = "";
-        if (effectiveUrl) {
-          visualFrameHtml =
-            '<img src="' + escapeHtml(effectiveUrl) + '" alt="' + escapeHtml(ex.name) + ' visual reference" ' +
-            'onerror="this.style.display=\'none\'; this.nextElementSibling.classList.remove(\'hidden\');">' +
-            '<div class="visual-placeholder-text hidden">IMAGE LOAD FAILED // VERIFY URL</div>';
-        } else {
-          visualFrameHtml =
-            '<div class="visual-placeholder-text">VISUAL REFERENCE: NO IMAGE URL SET</div>';
-        }
-
-        let inlineEditorHtml = "";
-        if (editorOpen) {
-          const currentCustom = (user && user.customImageUrls && user.customImageUrls[exId]) ? user.customImageUrls[exId] : effectiveUrl;
-          inlineEditorHtml =
-            '<div class="inline-url-editor">' +
-              '<input type="url" id="inline-url-input-' + exId + '" value="' + escapeHtml(currentCustom) + '" placeholder="HTTPS://...">' +
-              '<div class="btn-group">' +
-                '<button type="button" class="btn btn-primary btn-compact" data-action="save-url" data-ex="' + exId + '" style="flex:1;">SAVE</button>' +
-                '<button type="button" class="btn btn-compact" data-action="clear-url" data-ex="' + exId + '">CLEAR</button>' +
-                '<button type="button" class="btn btn-compact" data-action="toggle-url" data-ex="' + exId + '">CANCEL</button>' +
-              '</div>' +
-            '</div>';
-        }
-
-        // Under-minimum warning banner HTML
-        let underMinHtml = "";
-        if (entry.underMinPrompt) {
-          underMinHtml =
-            '<div class="warning-under-min" role="alert">' +
-              '<div class="warning-under-min-text">' +
-                'MINIMUM THRESHOLD NOT MET (' + elapsedSec + 's / ' + ex.minSeconds + 's REQUIRED).' +
-              '</div>' +
-              '<div class="btn-group">' +
-                '<button type="button" class="btn btn-primary btn-compact" data-action="resume" data-ex="' + exId + '">RESUME</button>' +
-                '<button type="button" class="btn btn-compact" data-action="partial" data-ex="' + exId + '">LOG AS PARTIAL</button>' +
-                '<button type="button" class="btn btn-compact" data-action="skip" data-ex="' + exId + '">MARK SKIPPED</button>' +
-              '</div>' +
-            '</div>';
-        }
-
-        const startDisabled = (isRunning || (appState.activeExerciseId && appState.activeExerciseId !== exId) || entry.underMinPrompt) ? " disabled" : "";
-        const stopDisabled = !isRunning ? " disabled" : "";
-        const skipDisabled = entry.status === "SKIPPED" ? " disabled" : "";
-        const startLabel = (entry.status === "COMPLETED" || entry.status === "PARTIAL" || entry.status === "SKIPPED") ? "RESTART" : "START";
-
-        html +=
-          '<article class="exercise-card' + cardActiveClass + '" id="card-' + exId + '">' +
-            '<div class="exercise-header">' +
-              '<div>' +
-                '<h3 class="exercise-name">' + (index + 1) + '. ' + escapeHtml(ex.name) + '</h3>' +
-                '<div class="exercise-target">TARGET: ' + escapeHtml(ex.target) + ' | MET: ' + ex.met.toFixed(1) + '</div>' +
-              '</div>' +
-              '<span class="status-badge' + badgeInverted + '">' + entry.status + '</span>' +
-            '</div>' +
-
-            '<div class="exercise-body-grid">' +
-              '<div class="visual-box">' +
-                '<div class="visual-frame">' + visualFrameHtml + '</div>' +
-                '<div class="visual-controls">' +
-                  '<button type="button" class="btn btn-compact btn-block" data-action="toggle-url" data-ex="' + exId + '">' +
-                    (effectiveUrl ? "EDIT URL" : "SET URL") +
-                  '</button>' +
-                  inlineEditorHtml +
-                '</div>' +
-              '</div>' +
-
-              '<div class="exercise-instructions">' +
-                '<span class="label-clinical" style="margin-bottom:4px;">EXECUTION PROTOCOL</span>' +
-                escapeHtml(ex.instructions) +
-              '</div>' +
-            '</div>' +
-
-            '<div class="timer-strip">' +
-              '<div class="timer-cell">' +
-                '<span class="telemetry-label">ELAPSED TIME</span>' +
-                '<div id="timer-display-' + exId + '" class="timer-readout">' + formatDurationClinical(elapsedSec) + '</div>' +
-              '</div>' +
-              '<div class="timer-cell">' +
-                '<span class="telemetry-label">MINIMUM REQUIRED</span>' +
-                '<div class="telemetry-value mono-num">' + ex.minSeconds + 's</div>' +
-              '</div>' +
-              '<div class="timer-cell">' +
-                '<span class="telemetry-label">MAXIMUM LIMIT</span>' +
-                '<div class="telemetry-value mono-num">' + ex.maxSeconds + 's</div>' +
-              '</div>' +
-            '</div>' +
-
-            '<div id="max-alert-' + exId + '" class="alert-over-max' + (isOverMax ? '' : ' hidden') + '" role="alert">' +
-              'MAXIMUM SAFE DURATION EXCEEDED - STOP SET' +
-            '</div>' +
-
-            underMinHtml +
-
-            '<div class="exercise-actions">' +
-              '<button type="button" class="btn btn-primary" data-action="start" data-ex="' + exId + '"' + startDisabled + '>' + startLabel + '</button>' +
-              '<button type="button" class="btn" data-action="stop" data-ex="' + exId + '"' + stopDisabled + '>STOP / COMPLETE</button>' +
-              '<button type="button" class="btn" data-action="skip" data-ex="' + exId + '"' + skipDisabled + '>SKIP</button>' +
-            '</div>' +
-          '</article>';
-      });
-
-      listEl.innerHTML = html;
-    }
-
-    function requestFinishSession() {
-      hideBoxMessage("workout-global-notice");
-      if (appState.activeExerciseId) {
-        showBoxMessage("workout-global-notice", "STOP ACTIVE EXERCISE TIMER BEFORE ENDING SESSION.", true);
-        return;
-      }
-
-      const routine = ROUTINES[appState.selectedRoutine];
-      let hasUnresolved = false;
-      routine.exerciseIds.forEach(function (exId) {
-        const st = appState.workoutEntries[exId].status;
-        if (st === "PENDING" || appState.workoutEntries[exId].underMinPrompt) {
-          hasUnresolved = true;
-        }
-      });
-
-      if (hasUnresolved) {
-        document.getElementById("finish-confirm-box").classList.remove("hidden");
-      } else {
-        finalizeAndSaveSession();
-      }
-    }
-
-    function finalizeAndSaveSession() {
-      document.getElementById("finish-confirm-box").classList.add("hidden");
-      const user = getActiveUserRecord();
-      if (!user || !user.biometrics) return;
-
-      const routine = ROUTINES[appState.selectedRoutine];
-      const weightKg = user.biometrics.weightKg;
-      const sessionDate = document.getElementById("workout-date-input").value || getLocalDateISO();
-      appState.workoutDate = sessionDate;
-
-      let totalActiveSeconds = 0;
-      let totalCalories = 0;
-      let completedCount = 0;
-      let partialCount = 0;
-      let skippedCount = 0;
-      const loggedExercises = [];
-
-      routine.exerciseIds.forEach(function (exId) {
-        const ex = EXERCISES[exId];
-        const entry = appState.workoutEntries[exId];
-
-        let finalStatus = entry.status;
-        let finalDuration = entry.durationSeconds;
-        let finalCalories = 0;
-
-        if (finalStatus === "PENDING" || entry.underMinPrompt) {
-          finalStatus = "SKIPPED";
-          finalDuration = 0;
-          finalCalories = 0;
-        } else if (finalStatus === "SKIPPED") {
-          finalDuration = 0;
-          finalCalories = 0;
-        } else {
-          finalCalories = calculateCalories(ex.met, weightKg, finalDuration);
-          totalActiveSeconds += finalDuration;
-          totalCalories += finalCalories;
-        }
-
-        if (finalStatus === "COMPLETED") completedCount++;
-        else if (finalStatus === "PARTIAL") partialCount++;
-        else skippedCount++;
-
-        loggedExercises.push({
-          exerciseId: ex.id,
-          name: ex.name,
-          status: finalStatus,
-          durationSeconds: finalDuration,
-          calories: finalCalories,
-          met: ex.met
-        });
-      });
-
-      totalCalories = Number(totalCalories.toFixed(2));
-
-      const sessionRecord = {
-        id: "S_" + Date.now(),
-        date: sessionDate,
-        loggedAt: Date.now(),
-        routineId: routine.id,
-        routineTitle: routine.title,
-        biometricsSnapshot: {
-          heightCm: user.biometrics.heightCm,
-          weightKg: user.biometrics.weightKg,
-          bmi: user.biometrics.bmi,
-          category: user.biometrics.category
-        },
-        totalActiveSeconds: totalActiveSeconds,
-        totalCalories: totalCalories,
-        counts: {
-          completed: completedCount,
-          partial: partialCount,
-          skipped: skippedCount
-        },
-        exercises: loggedExercises
-      };
-
-      updateActiveUserRecord(function (u) {
-        if (!Array.isArray(u.sessions)) u.sessions = [];
-        if (!Array.isArray(u.activeDays)) u.activeDays = [];
-
-        u.sessions.push(sessionRecord);
-
-        // Increment cumulative Active Days if at least 1 exercise was completed or partial
-        if ((completedCount + partialCount) > 0 && u.activeDays.indexOf(sessionDate) === -1) {
-          u.activeDays.push(sessionDate);
-        }
-      });
-
-      renderHeader();
-      renderSessionSummary(sessionRecord);
-    }
-
-    function renderSessionSummary(record) {
-      document.getElementById("session-control-panel").classList.add("hidden");
-      const panel = document.getElementById("session-summary-panel");
-      panel.classList.remove("hidden");
-
-      document.getElementById("summary-date-label").textContent = record.date;
-      document.getElementById("summary-routine-label").textContent = record.routineTitle;
-      document.getElementById("summary-total-time").textContent = formatDurationClinical(record.totalActiveSeconds);
-      document.getElementById("summary-counts").textContent =
-        record.counts.completed + " / " + record.counts.partial + " / " + record.counts.skipped;
-      document.getElementById("summary-total-cal").textContent = record.totalCalories.toFixed(2) + " KCAL";
-      document.getElementById("summary-biometrics").textContent =
-        record.biometricsSnapshot.weightKg + " KG / BMI " + record.biometricsSnapshot.bmi.toFixed(1);
-
-      const tbody = document.getElementById("summary-breakdown-body");
-      let rowsHtml = "";
-      record.exercises.forEach(function (ex) {
-        rowsHtml +=
-          "<tr>" +
-            "<td>" + escapeHtml(ex.name) + "</td>" +
-            "<td><strong>" + escapeHtml(ex.status) + "</strong></td>" +
-            "<td class='mono-num'>" + formatDurationClinical(ex.durationSeconds) + "</td>" +
-            "<td class='mono-num'>" + ex.calories.toFixed(2) + "</td>" +
-          "</tr>";
-      });
-      tbody.innerHTML = rowsHtml;
-
-      panel.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    /* =========================================================================
-       SECTION 7: INTERACTIVE MOBILE CALENDAR (DEC 1, 2026 - DEC 31, 2027)
-       ========================================================================= */
-    function initCalendarDefaultDate() {
-      const today = new Date();
-      const y = today.getFullYear();
-      const m = today.getMonth();
-
-      if ((y === 2026 && m === 11) || (y === 2027 && m >= 0 && m <= 11)) {
-        appState.calYear = y;
-        appState.calMonth = m;
-        appState.calSelectedDate = getLocalDateISO(today);
-      } else {
-        appState.calYear = CAL_MIN_YEAR;
-        appState.calMonth = CAL_MIN_MONTH;
-        appState.calSelectedDate = "2026-12-01";
-      }
-    }
-
-    function focusCalendarOnDate(isoDate) {
-      if (!isoDate || isoDate.length !== 10) return;
-      const parts = isoDate.split("-");
-      const y = parseInt(parts[0], 10);
-      const m = parseInt(parts[1], 10) - 1;
-      if ((y === 2026 && m === 11) || (y === 2027 && m >= 0 && m <= 11)) {
-        appState.calYear = y;
-        appState.calMonth = m;
-        appState.calSelectedDate = isoDate;
-      }
-    }
-
-    function stepCalendarMonth(delta) {
-      let nextMonth = appState.calMonth + delta;
-      let nextYear = appState.calYear;
-
-      if (nextMonth < 0) {
-        nextMonth = 11;
-        nextYear -= 1;
-      } else if (nextMonth > 11) {
-        nextMonth = 0;
-        nextYear += 1;
-      }
-
-      // Enforce strict Dec 2026 - Dec 2027 bounds
-      const minKey = CAL_MIN_YEAR * 12 + CAL_MIN_MONTH;
-      const maxKey = CAL_MAX_YEAR * 12 + CAL_MAX_MONTH;
-      const targetKey = nextYear * 12 + nextMonth;
-
-      if (targetKey < minKey || targetKey > maxKey) return;
-
-      appState.calYear = nextYear;
-      appState.calMonth = nextMonth;
-      renderCalendarView();
-    }
-
-    function renderCalendarView() {
-      const user = getActiveUserRecord();
-      const sessions = (user && Array.isArray(user.sessions)) ? user.sessions : [];
-
-      // Map sessions by YYYY-MM-DD
-      const sessionsByDate = {};
-      sessions.forEach(function (s) {
-        if (!sessionsByDate[s.date]) sessionsByDate[s.date] = [];
-        sessionsByDate[s.date].push(s);
-      });
-
-      const year = appState.calYear;
-      const month = appState.calMonth;
-
-      document.getElementById("cal-month-label").textContent = MONTH_NAMES[month] + " " + year;
-
-      const prevBtn = document.getElementById("btn-cal-prev");
-      const nextBtn = document.getElementById("btn-cal-next");
-      prevBtn.disabled = (year === CAL_MIN_YEAR && month === CAL_MIN_MONTH);
-      nextBtn.disabled = (year === CAL_MAX_YEAR && month === CAL_MAX_MONTH);
-
-      const firstWeekday = new Date(year, month, 1).getDay(); // 0 = SUN
-      const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-      const gridEl = document.getElementById("calendar-days-grid");
-      let html = "";
-
-      // Leading empty cells
-      for (let i = 0; i < firstWeekday; i++) {
-        html += '<div class="calendar-day empty" aria-hidden="true"></div>';
-      }
-
-      // Date cells
-      for (let day = 1; day <= daysInMonth; day++) {
-        const mm = String(month + 1).padStart(2, "0");
-        const dd = String(day).padStart(2, "0");
-        const isoDate = year + "-" + mm + "-" + dd;
-        const hasLog = Boolean(sessionsByDate[isoDate] && sessionsByDate[isoDate].length > 0);
-        const isSelected = appState.calSelectedDate === isoDate;
-
-        const classes = ["calendar-day"];
-        if (hasLog) classes.push("has-log");
-        if (isSelected) classes.push("selected");
-
-        html +=
-          '<button type="button" class="' + classes.join(" ") + '" data-cal-date="' + isoDate + '" aria-label="' + isoDate + '">' +
-            '<span>' + day + '</span>' +
-            (hasLog ? '<span class="calendar-day-marker" aria-hidden="true"></span>' : '<span></span>') +
-          '</button>';
-      }
-
-      // Trailing empty cells to complete final week row
-      const totalCells = firstWeekday + daysInMonth;
-      const trailing = (7 - (totalCells % 7)) % 7;
-      for (let t = 0; t < trailing; t++) {
-        html += '<div class="calendar-day empty" aria-hidden="true"></div>';
-      }
-
-      gridEl.innerHTML = html;
-      renderDayLogPanel(appState.calSelectedDate, sessionsByDate[appState.calSelectedDate] || []);
-    }
-
-    function renderDayLogPanel(isoDate, daySessions) {
-      document.getElementById("day-log-date").textContent = isoDate;
-      const container = document.getElementById("day-log-content");
-
-      if (!daySessions || daySessions.length === 0) {
-        container.innerHTML = '<div style="font-weight:700; font-size:13px; padding:6px 0;">NO DATA RECORDED FOR THIS DATE.</div>';
-        return;
-      }
-
-      let html = "";
-      daySessions.forEach(function (session, idx) {
-        const bio = session.biometricsSnapshot || { weightKg: 0, bmi: 0, category: "UNKNOWN" };
-        const timeStr = session.loggedAt ? new Date(session.loggedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false }) : "---";
-
-        let rowsHtml = "";
-        (session.exercises || []).forEach(function (ex) {
-          rowsHtml +=
-            "<tr>" +
-              "<td>" + escapeHtml(ex.name) + "</td>" +
-              "<td><strong>" + escapeHtml(ex.status) + "</strong></td>" +
-              "<td class='mono-num'>" + formatDurationClinical(ex.durationSeconds) + "</td>" +
-              "<td class='mono-num'>" + Number(ex.calories || 0).toFixed(2) + "</td>" +
-            "</tr>";
-        });
-
-        html +=
-          '<div class="day-log-session">' +
-            '<div class="section-title" style="font-size:13px; margin-bottom:10px;">' +
-              '<span>SESSION ' + (idx + 1) + ' // ' + escapeHtml(session.routineTitle) + '</span>' +
-              '<span class="mono-num">LOGGED ' + escapeHtml(timeStr) + '</span>' +
-            '</div>' +
-
-            '<div class="metrics-row">' +
-              '<div class="metric-box">' +
-                '<span class="telemetry-label">WEIGHT AT LOG</span>' +
-                '<span class="telemetry-value mono-num">' + Number(bio.weightKg).toFixed(1) + ' KG</span>' +
-              '</div>' +
-              '<div class="metric-box">' +
-                '<span class="telemetry-label">BMI AT LOG</span>' +
-                '<span class="telemetry-value mono-num">' + Number(bio.bmi).toFixed(1) + ' (' + escapeHtml(bio.category) + ')</span>' +
-              '</div>' +
-              '<div class="metric-box">' +
-                '<span class="telemetry-label">TOTAL ACTIVE TIME</span>' +
-                '<span class="telemetry-value mono-num">' + formatDurationClinical(session.totalActiveSeconds) + '</span>' +
-              '</div>' +
-              '<div class="metric-box">' +
-                '<span class="telemetry-label">TOTAL EST. CALORIES</span>' +
-                '<span class="telemetry-value mono-num">' + Number(session.totalCalories || 0).toFixed(2) + ' KCAL</span>' +
-              '</div>' +
-            '</div>' +
-
-            '<div class="data-table-wrap">' +
-              '<table class="clinical-table">' +
-                '<thead>' +
-                  '<tr>' +
-                    '<th>EXERCISE</th>' +
-                    '<th>STATUS</th>' +
-                    '<th>DURATION</th>' +
-                    '<th>EST. KCAL</th>' +
-                  '</tr>' +
-                '</thead>' +
-                '<tbody>' + rowsHtml + '</tbody>' +
-              '</table>' +
-            '</div>' +
-          '</div>';
-      });
-
-      container.innerHTML = html;
-    }
-
-    /* =========================================================================
-       SECTION 8: DATA / PROFILE VIEW & JSON EXPORT / IMPORT
-       ========================================================================= */
-    function renderDataView() {
-      const user = getActiveUserRecord();
-      if (!user) return;
-
-      hideBoxMessage("data-bio-message");
-      hideBoxMessage("data-days-message");
-      hideBoxMessage("data-image-message");
-      hideBoxMessage("data-backup-message");
-      document.getElementById("reset-days-confirm-box").classList.add("hidden");
-
-      // Biometrics summary
-      if (user.biometrics) {
-        const updatedDate = getLocalDateISO(new Date(user.biometrics.updatedAt));
-        const msRemaining = Math.max(0, THIRTY_DAYS_MS - (Date.now() - user.biometrics.updatedAt));
-        const daysRemaining = Math.ceil(msRemaining / (1000 * 60 * 60 * 24));
-
-        document.getElementById("data-bio-updated").textContent = "UPDATED: " + updatedDate;
-        document.getElementById("data-bio-summary").textContent =
-          "HEIGHT: " + user.biometrics.heightCm + " CM | WEIGHT: " + user.biometrics.weightKg +
-          " KG | BMI: " + user.biometrics.bmi.toFixed(1) + " (" + user.biometrics.category +
-          ") | NEXT MANDATORY RE-ENTRY IN " + daysRemaining + " DAYS";
-
-        document.getElementById("data-height").value = user.biometrics.heightCm;
-        document.getElementById("data-weight").value = user.biometrics.weightKg;
-      }
-
-      // Active days count
-      const daysCount = Array.isArray(user.activeDays) ? user.activeDays.length : 0;
-      document.getElementById("data-active-days-count").textContent = daysCount + " DAYS";
-
-      // Custom Exercise Image URL Manager
-      const imgListEl = document.getElementById("image-url-manager-list");
-      let imgHtml = "";
-      Object.keys(EXERCISES).forEach(function (exId) {
-        const ex = EXERCISES[exId];
-        const currentVal = (user.customImageUrls && user.customImageUrls[exId]) ? user.customImageUrls[exId] : "";
-        imgHtml +=
-          '<div class="image-manager-row">' +
-            '<div style="font-weight:700; font-size:12px; text-transform:uppercase;">' +
-              'ROUTINE ' + ex.routine + ' // ' + escapeHtml(ex.name) +
-            '</div>' +
-            '<div class="image-manager-controls">' +
-              '<input type="url" id="mgr-url-' + exId + '" value="' + escapeHtml(currentVal) + '" placeholder="PASTE IMAGE URL (HTTPS://...)">' +
-              '<button type="button" class="btn btn-primary btn-compact" data-mgr-action="save" data-ex="' + exId + '">SAVE</button>' +
-              '<button type="button" class="btn btn-compact" data-mgr-action="clear" data-ex="' + exId + '">CLEAR</button>' +
-            '</div>' +
-          '</div>';
-      });
-      imgListEl.innerHTML = imgHtml;
-    }
-
-    function handleDataBiometricsUpdate(event) {
-      event.preventDefault();
-      hideBoxMessage("data-bio-message");
-
-      const heightCm = parseFloat(document.getElementById("data-height").value);
-      const weightKg = parseFloat(document.getElementById("data-weight").value);
-
-      if (!isFinite(heightCm) || heightCm < 50 || heightCm > 260) {
-        showBoxMessage("data-bio-message", "ERROR: HEIGHT MUST BE BETWEEN 50 AND 260 CM.", true);
-        return;
-      }
-      if (!isFinite(weightKg) || weightKg < 20 || weightKg > 350) {
-        showBoxMessage("data-bio-message", "ERROR: WEIGHT MUST BE BETWEEN 20 AND 350 KG.", true);
-        return;
-      }
-
-      const calc = calculateBMI(heightCm, weightKg);
-      updateActiveUserRecord(function (u) {
-        u.biometrics = {
-          heightCm: Number(heightCm.toFixed(1)),
-          weightKg: Number(weightKg.toFixed(1)),
-          bmi: calc.bmi,
-          category: calc.category,
-          updatedAt: Date.now()
-        };
-      });
-
-      renderHeader();
-      renderDataView();
-      showBoxMessage("data-bio-message", "BIOMETRICS UPDATED. 30-DAY TIMER RESET.", true);
-    }
-
-    function confirmResetActiveDays() {
-      updateActiveUserRecord(function (u) {
-        u.activeDays = [];
-      });
-      document.getElementById("reset-days-confirm-box").classList.add("hidden");
-      renderHeader();
-      renderDataView();
-      showBoxMessage("data-days-message", "ACTIVE DAYS COUNTER RESET TO 0.", true);
-    }
-
-    function buildExportPayload() {
-      const user = getActiveUserRecord();
-      if (!user) return null;
-      return {
-        schemaVersion: 1,
-        exportedAt: new Date().toISOString(),
-        username: user.username,
-        biometrics: user.biometrics,
-        activeDays: Array.isArray(user.activeDays) ? user.activeDays : [],
-        sessions: Array.isArray(user.sessions) ? user.sessions : [],
-        customImageUrls: user.customImageUrls || {}
-      };
-    }
-
-    function handleExportJsonFile() {
-      const payload = buildExportPayload();
-      if (!payload) return;
-
-      const jsonStr = JSON.stringify(payload, null, 2);
-      const blob = new Blob([jsonStr], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      const safeName = payload.username.replace(/[^a-z0-9_-]/gi, "_").toLowerCase();
-      a.href = url;
-      a.download = "fitness-backup-" + safeName + "-" + getLocalDateISO() + ".json";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(function () {
-        URL.revokeObjectURL(url);
-      }, 1000);
-
-      showBoxMessage("data-backup-message", "JSON BACKUP FILE EXPORTED.", true);
-    }
-
-    function handleCopyJson() {
-      const payload = buildExportPayload();
-      if (!payload) return;
-      const jsonStr = JSON.stringify(payload, null, 2);
-      const ok = copyTextToClipboard(jsonStr);
-      if (ok) {
-        showBoxMessage("data-backup-message", "JSON BACKUP COPIED TO CLIPBOARD.", true);
-      } else {
-        document.getElementById("textarea-import-json").value = jsonStr;
-        showBoxMessage("data-backup-message", "CLIPBOARD BLOCKED. JSON PLACED IN TEXTAREA FOR MANUAL COPY.", true);
-      }
-    }
-
-    function restoreFromJsonString(rawJson) {
-      hideBoxMessage("data-backup-message");
-      if (!rawJson || !rawJson.trim()) {
-        showBoxMessage("data-backup-message", "ERROR: NO JSON DATA PROVIDED.", true);
-        return;
-      }
-
-      let parsed;
-      try {
-        parsed = JSON.parse(rawJson);
-      } catch (err) {
-        showBoxMessage("data-backup-message", "ERROR: INVALID JSON SYNTAX.", true);
-        return;
-      }
-
-      // Structural validation
-      if (!parsed || typeof parsed !== "object") {
-        showBoxMessage("data-backup-message", "ERROR: BACKUP ROOT MUST BE A JSON OBJECT.", true);
-        return;
-      }
-      if (!Array.isArray(parsed.sessions) || !Array.isArray(parsed.activeDays)) {
-        showBoxMessage("data-backup-message", "ERROR: MISSING REQUIRED SESSIONS OR ACTIVE DAYS ARRAYS.", true);
-        return;
-      }
-
-      // Validate biometrics if present
-      let validBio = null;
-      if (parsed.biometrics && typeof parsed.biometrics === "object") {
-        const h = Number(parsed.biometrics.heightCm);
-        const w = Number(parsed.biometrics.weightKg);
-        if (isFinite(h) && h >= 50 && h <= 260 && isFinite(w) && w >= 20 && w <= 350) {
-          const calc = calculateBMI(h, w);
-          validBio = {
-            heightCm: Number(h.toFixed(1)),
-            weightKg: Number(w.toFixed(1)),
-            bmi: calc.bmi,
-            category: calc.category,
-            updatedAt: Number(parsed.biometrics.updatedAt) || Date.now()
-          };
-        }
-      }
-
-      // Sanitize activeDays & customImageUrls
-      const cleanActiveDays = parsed.activeDays.filter(function (d) {
-        return typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d);
-      });
-
-      const cleanImages = {};
-      if (parsed.customImageUrls && typeof parsed.customImageUrls === "object") {
-        Object.keys(EXERCISES).forEach(function (exId) {
-          if (typeof parsed.customImageUrls[exId] === "string" && parsed.customImageUrls[exId].trim()) {
-            cleanImages[exId] = parsed.customImageUrls[exId].trim();
-          }
-        });
-      }
-
-      // Validate sessions entries minimally
-      const cleanSessions = parsed.sessions.filter(function (s) {
-        return s && typeof s === "object" && typeof s.date === "string" && Array.isArray(s.exercises);
-      });
-
-      updateActiveUserRecord(function (u) {
-        if (validBio) u.biometrics = validBio;
-        u.activeDays = Array.from(new Set(cleanActiveDays));
-        u.sessions = cleanSessions;
-        u.customImageUrls = cleanImages;
-      });
-
-      document.getElementById("textarea-import-json").value = "";
-      document.getElementById("input-import-file").value = "";
-      renderHeader();
-      renderDataView();
-      showBoxMessage(
-        "data-backup-message",
-        "RESTORE COMPLETE: " + cleanSessions.length + " SESSIONS AND " + cleanActiveDays.length + " ACTIVE DAYS LOADED.",
-        true
-      );
-    }
-
-    function handleImportFileChange(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        restoreFromJsonString(String(e.target.result || ""));
-      };
-      reader.onerror = function () {
-        showBoxMessage("data-backup-message", "ERROR: FAILED TO READ SELECTED FILE.", true);
-      };
-      reader.readAsText(file);
-    }
-
-    /* =========================================================================
-       SECTION 9: EVENT WIRING & INITIALIZATION
-       ========================================================================= */
-    function bindEvents() {
-      // Auth View
-      document.getElementById("tab-login").addEventListener("click", function () {
-        setAuthMode("login");
-      });
-      document.getElementById("tab-register").addEventListener("click", function () {
-        setAuthMode("register");
-      });
-      document.getElementById("auth-form").addEventListener("submit", handleAuthSubmit);
-
-      // Biometrics Gate
-      document.getElementById("bio-gate-form").addEventListener("submit", handleBiometricsGateSubmit);
-      document.getElementById("btn-gate-signout").addEventListener("click", signOutUser);
-
-      // Header Navigation
-      document.querySelectorAll(".nav-btn[data-nav]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          const target = btn.getAttribute("data-nav");
-          navigateTo(target);
-        });
-      });
-      document.getElementById("btn-header-signout").addEventListener("click", signOutUser);
-
-      // Workout Controls
-      document.getElementById("btn-select-a").addEventListener("click", function () {
-        handleSelectRoutine("A");
-      });
-      document.getElementById("btn-select-b").addEventListener("click", function () {
-        handleSelectRoutine("B");
-      });
-      document.getElementById("workout-date-input").addEventListener("change", function (e) {
-        appState.workoutDate = e.target.value || getLocalDateISO();
-      });
-
-      // Delegated Exercise Card Actions
-      document.getElementById("exercise-list").addEventListener("click", function (e) {
-        const btn = e.target.closest("button[data-action]");
-        if (!btn) return;
-        const action = btn.getAttribute("data-action");
-        const exId = btn.getAttribute("data-ex");
-        if (!exId) return;
-
-        if (action === "start") startExercise(exId);
-        else if (action === "stop") stopOrCompleteExercise(exId);
-        else if (action === "skip") skipExercise(exId);
-        else if (action === "resume") resumeUnderMinExercise(exId);
-        else if (action === "partial") logPartialExercise(exId);
-        else if (action === "toggle-url") toggleInlineUrlEditor(exId);
-        else if (action === "save-url") saveInlineImageUrl(exId);
-        else if (action === "clear-url") clearInlineImageUrl(exId);
-      });
-
-      document.getElementById("btn-finish-session").addEventListener("click", requestFinishSession);
-      document.getElementById("btn-confirm-finish").addEventListener("click", finalizeAndSaveSession);
-      document.getElementById("btn-cancel-finish").addEventListener("click", function () {
-        document.getElementById("finish-confirm-box").classList.add("hidden");
-      });
-      document.getElementById("btn-reset-session").addEventListener("click", function () {
-        initializeWorkoutState(appState.selectedRoutine);
-        renderWorkoutView();
-      });
-
-      // Session Summary Actions
-      document.getElementById("btn-summary-new").addEventListener("click", function () {
-        initializeWorkoutState(appState.selectedRoutine);
-        renderWorkoutView();
-      });
-      document.getElementById("btn-summary-calendar").addEventListener("click", function () {
-        focusCalendarOnDate(appState.workoutDate);
-        navigateTo("calendar");
-      });
-
-      // Calendar Navigation & Selection
-      document.getElementById("btn-cal-prev").addEventListener("click", function () {
-        stepCalendarMonth(-1);
-      });
-      document.getElementById("btn-cal-next").addEventListener("click", function () {
-        stepCalendarMonth(1);
-      });
-      document.getElementById("calendar-days-grid").addEventListener("click", function (e) {
-        const dayBtn = e.target.closest("button[data-cal-date]");
-        if (!dayBtn) return;
-        appState.calSelectedDate = dayBtn.getAttribute("data-cal-date");
-        renderCalendarView();
-      });
-
-      // Data / Profile View
-      document.getElementById("data-bio-form").addEventListener("submit", handleDataBiometricsUpdate);
-      document.getElementById("btn-reset-active-days").addEventListener("click", function () {
-        document.getElementById("reset-days-confirm-box").classList.remove("hidden");
-      });
-      document.getElementById("btn-confirm-reset-days").addEventListener("click", confirmResetActiveDays);
-      document.getElementById("btn-cancel-reset-days").addEventListener("click", function () {
-        document.getElementById("reset-days-confirm-box").classList.add("hidden");
-      });
-
-      // Delegated Image URL Manager Controls
-      document.getElementById("image-url-manager-list").addEventListener("click", function (e) {
-        const btn = e.target.closest("button[data-mgr-action]");
-        if (!btn) return;
-        const action = btn.getAttribute("data-mgr-action");
-        const exId = btn.getAttribute("data-ex");
-        const input = document.getElementById("mgr-url-" + exId);
-        if (!input) return;
-
-        if (action === "save") {
-          const val = input.value.trim();
-          updateActiveUserRecord(function (u) {
-            if (!u.customImageUrls) u.customImageUrls = {};
-            if (val) u.customImageUrls[exId] = val;
-            else delete u.customImageUrls[exId];
-          });
-          showBoxMessage("data-image-message", "IMAGE URL SAVED FOR " + EXERCISES[exId].name.toUpperCase() + ".", true);
-        } else if (action === "clear") {
-          input.value = "";
-          updateActiveUserRecord(function (u) {
-            if (u.customImageUrls) delete u.customImageUrls[exId];
-          });
-          showBoxMessage("data-image-message", "IMAGE URL CLEARED FOR " + EXERCISES[exId].name.toUpperCase() + ".", true);
-        }
-      });
-
-      // JSON Export / Import Controls
-      document.getElementById("btn-export-json").addEventListener("click", handleExportJsonFile);
-      document.getElementById("btn-copy-json").addEventListener("click", handleCopyJson);
-      document.getElementById("input-import-file").addEventListener("change", handleImportFileChange);
-      document.getElementById("btn-restore-json").addEventListener("click", function () {
-        const raw = document.getElementById("textarea-import-json").value;
-        restoreFromJsonString(raw);
-      });
-      document.getElementById("btn-data-signout").addEventListener("click", signOutUser);
-    }
-
-    function bootstrapApp() {
-      bindEvents();
-      updateAuthAccountCounter();
-      initCalendarDefaultDate();
-
-      // Resume signed-in session if present
-      let savedUser = null;
-      try {
-        savedUser = localStorage.getItem(STORAGE_KEY_SESSION);
-      } catch (err) {
-        savedUser = null;
-      }
-
-      if (savedUser) {
-        const db = loadDatabase();
-        if (db.users[savedUser]) {
-          completeSignIn(savedUser);
-          return;
-        }
-      }
-
-      showView("auth");
-    }
-
-    document.addEventListener("DOMContentLoaded", bootstrapApp);
-  </script>
-</body>
-</html>
+  <!-- ========================= APP SHELL ========================= -->
+  <div id="app-shell" class="hidden">
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand">IRON.LOG // <span id="hdr-username">--</span></div>
+        <button id="btn-signout" type="button" style="min-height:36px; padding:6px 10px; font-size:11px;">SIGN OUT</button>
+      </div>
+      <div class="header-stats">
+        <div class="stat-cell">
+          <div class="stat-label">BMI</div>
+          <div class="stat-value" id="hdr-bmi">--</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-label">CATEGORY</div>
+          <div class="stat-value" id="hdr-bmi-cat">--</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-label">ACTIVE DAYS</div>
+          <div class="stat-value" id="hdr-active-days">0</div>
+        </div>
+      </div>
+      <nav class="app-nav" aria-label="Main Navigation">
+        <button type="button" data-page="workout" class="active">WORKOUT</button>
+        <button type="button" data-page="calendar">CALENDAR</button>
+        <button type="button" data-page="biometrics">BIOMETRICS</button>
+        <button type="button" data-page="data">DATA</button>
+      </nav>
+    </header>
+
+    <div class="container">
+
+      <!-- ==================== PAGE: WORKOUT ==================== -->
+      <section id="page-workout">
+        <div class="routine-switcher">
+          <button id="btn-routine-A" type="button" class="active">ROUTINE A // HIIT CIRCUIT</button>
+          <button id="btn-routine-B" type="button">ROUTINE B // CARDIO FLUSH</button>
+        </div>
+
+        <div class="session-bar">
+          <div class="stat-cell">
+            <div class="stat-label">DATE</div>
+            <div class="stat-value" id="sess-date">--</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-label">ACTIVE TIME</div>
+            <div class="stat-value" id="sess-time">0s</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-label">TOTAL REPS</div>
+            <div class="stat-value" id="sess-reps">0</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-label">EST. KCAL</div>
+            <div class="stat-value" id="sess-kcal">0.00</div>
+          </div>
+        </div>
+
+        <div class="session-actions">
+          <button id="btn-finish-session" type="button" class="btn-primary">END &amp; SAVE SESSION</button>
+          <button id="btn-reset-session" type="button">RESET</button>
+        </div>
+
+        <div id="session-feedback" class="alert-box hidden"></div>
+        <div id="session-summary-panel" class="panel hidden"></div>
+        <div id="exercise-list"></div>
+      </section>
+
+      <!-- ==================== PAGE: CALENDAR ==================== -->
+      <section id="page-calendar" class="hidden">
+        <div class="panel">
+          <div class="panel-title">
+            <span>WORKOUT CALENDAR</span>
+            <span>DEC 2026 - DEC 2027</span>
+          </div>
+          <div class="cal-header">
+            <button id="cal-prev" type="button" style="min-width:74px;">PREV</button>
+            <div class="cal-month-title" id="cal-month-label">--</div>
+            <button id="cal-next" type="button" style="min-width:74px;">NEXT</button>
+          </div>
+          <div class="cal-weekdays">
+            <div>SUN</div><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div>
+          </div>
+          <div class="cal-grid" id="cal-grid">
